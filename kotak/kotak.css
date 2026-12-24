@@ -1,0 +1,74 @@
+/* Kotak hadiah: halaman pembuat (/kotak/) dan halaman pembuka (/kotak/buka/) */
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg,#DDF0ED);color:#17393A;font:400 17px/1.6 'Nunito',system-ui,sans-serif;overflow-x:clip;transition:background .4s}
+h1,h2,h3{font-family:'Baloo 2',sans-serif;font-weight:700;line-height:1.06;margin:0;text-wrap:balance}
+a{color:#17494B;text-underline-offset:4px}button,input{font:inherit;color:inherit}button{cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #E07B2E;outline-offset:3px}
+.wadah{max-width:1080px;margin:0 auto;padding:0 20px}
+.atas{padding:18px 0}
+.merek{display:inline-flex;align-items:center;gap:11px;font:700 21px/1 'Baloo 2',sans-serif;color:#17393A;text-decoration:none}
+.merek img{width:44px;height:44px;border-radius:50%;border:3px solid #fff}
+.tbl{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:6px 28px;border:0;border-radius:999px;background:#17393A;color:#fff;font-weight:700;text-decoration:none;text-align:center;line-height:1.25}
+.tbl:hover{background:#0E2829}.tbl:disabled{opacity:.45;cursor:default}
+.tbl.garis{background:none;color:#17393A;box-shadow:inset 0 0 0 2px #17393A}
+.kecil{font-size:15px;color:#3F6162;margin:10px 0 0}
+.buat{display:flex;flex-wrap:wrap;gap:36px 64px;align-items:center;padding:20px 0 56px}
+.form{flex:1 1 360px;min-width:0}
+.form h1{font-size:clamp(36px,6vw,60px)}
+.form>p{margin:14px 0 0;max-width:32em}
+.langkah{display:flex;gap:8px;margin:24px 0 6px;padding:0;list-style:none;font-size:15px;font-weight:700}
+.langkah li{flex:1;border-top:6px solid #fff;padding-top:6px;color:#5C7B7B;transition:border-color .3s}
+.langkah .beres{border-color:#E07B2E;color:#17393A}
+label.isi{display:block;margin-top:18px;font-weight:700}
+label.isi input{display:block;width:100%;height:54px;margin-top:6px;padding:0 16px;border:2px solid #9DBFBB;border-radius:14px;background:#fff;font-weight:400}
+label.isi small{font-weight:400}
+.salah{color:#A83A25;font-weight:700;margin:8px 0 0;font-size:16px}
+.warna{display:flex;gap:12px;margin:8px 0 0;padding:0;border:0}
+.warna legend{font-weight:700;margin:18px 0 0;padding:0 0 8px}
+.warna button{width:48px;height:48px;border-radius:50%;border:4px solid #fff;padding:0}
+.warna button[aria-pressed=true]{box-shadow:0 0 0 3px #17393A}
+.panggung{flex:1 1 340px;min-width:0;text-align:center}
+.panggung svg{width:min(100%,420px);height:auto;overflow:visible}
+.hasil{background:#fff;border-radius:28px;padding:clamp(24px,4vw,44px);margin-bottom:56px;scroll-margin-top:16px}
+.hasil h2{font-size:clamp(28px,4vw,40px)}
+.hasil .tiga{display:flex;flex-wrap:wrap;gap:32px 44px;margin-top:26px}
+.hasil .tiga>div{flex:1 1 250px;min-width:0}
+.hasil h3{font-size:23px;margin-bottom:8px}.hasil p{margin:0 0 12px}
+.hasil .tbl{width:100%;margin-bottom:10px}
+.hasil img{display:block;width:150px;border-radius:12px;margin-bottom:14px;box-shadow:0 8px 22px rgba(23,57,58,.2)}
+.tautan{display:block;overflow-wrap:anywhere;background:#EEF6F4;border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:15px}
+.salin{white-space:pre-line;overflow-wrap:anywhere;background:#EEF6F4;border-radius:12px;padding:12px 14px;font-size:15px;margin:0 0 12px}
+.dua{display:flex;flex-wrap:wrap;gap:28px 56px;padding:0 0 56px}
+.dua>div{flex:1 1 300px}.dua h2{font-size:28px;margin-bottom:8px}.dua p{margin:0 0 14px}
+.kaki{background:#17393A;color:#E4F1EF;padding:28px 0}.kaki a{color:#fff;font-weight:700}
+.peringatan{background:#F3C661;border-radius:14px;padding:10px 16px;font-weight:700;margin:0}
+
+@media(max-width:760px){.buat{padding-top:0;gap:14px}.buat .panggung{order:-1;flex-basis:100%}.panggung svg{width:190px}}
+
+/* pembuka */
+.buka{min-height:100svh;display:flex;flex-direction:column}
+.buka main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px 20px 40px}
+.buka h1{font-size:clamp(32px,7vw,54px);max-width:14em}
+.kotaknya{border:0;background:none;padding:0;margin:26px 0 8px;width:min(82vw,380px);-webkit-tap-highlight-color:transparent}
+.kotaknya svg{display:block;width:100%;height:auto;overflow:visible}
+.kotaknya .tutup{transition:transform .8s cubic-bezier(.3,1.5,.5,1),opacity .5s .35s;transform-origin:210px 170px}
+.kotaknya .lbr{transition:transform .8s cubic-bezier(.2,1.25,.4,1) .18s;transform:translateY(72px);transform-origin:210px 300px}
+.kotaknya:not(.terbuka){animation:goyang 3.4s ease-in-out infinite}
+@keyframes goyang{0%,82%,100%{transform:rotate(0)}86%{transform:rotate(-2.4deg)}90%{transform:rotate(2.4deg)}94%{transform:rotate(-1.4deg)}}
+.terbuka .tutup{transform:translateY(-230px) rotate(-16deg);opacity:0}
+.terbuka .l1{transform:translate(-70px,-62px) rotate(-13deg)}.terbuka .l2{transform:translate(70px,-62px) rotate(13deg)}.terbuka .l3{transform:translateY(-98px)}
+.isinya{animation:naik .6s .5s both}
+@keyframes naik{from{opacity:0;transform:translateY(18px)}}
+.isinya .deret{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin:18px auto 22px;max-width:760px}
+.isinya figure{margin:0;width:104px;font-size:14px;line-height:1.3}
+.isinya figure img{display:block;width:100%;border-radius:8px;background:#fff;box-shadow:0 5px 14px rgba(23,57,58,.18);margin-bottom:6px}
+.kredit{background:#17393A;color:#fff;padding:26px 20px;display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;justify-content:center;text-align:left}
+.kredit img{width:58px;height:58px;border-radius:50%;border:3px solid #fff}
+.kredit p{margin:0;line-height:1.4}.kredit b{font:700 21px/1.2 'Baloo 2',sans-serif}
+@media(max-width:560px){.kredit{text-align:center;flex-direction:column}}
+.kredit .tbl{background:#F3C661;color:#17393A}
+.kertas-konfeti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+.kertas-konfeti i{position:absolute;top:-20px;width:10px;height:16px;animation:jatuh linear forwards}
+@keyframes jatuh{to{transform:translateY(112vh) rotate(760deg)}}
+@media(prefers-reduced-motion:reduce){.kotaknya,.isinya{animation:none!important}.kotaknya .tutup,.kotaknya .lbr{transition:none}}

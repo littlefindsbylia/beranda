@@ -1,1 +1,32 @@
-# beranda
+# Laman littlefindsbylia
+
+Situs statis di https://littlefindsbylia.my.id (GitHub Pages, cabang `main`, tanpa server).
+
+| Alamat | Isi |
+|---|---|
+| `/` | Laman depan: game, YouTube, komik, novel, si kecil, reseller |
+| `/novel/` | Rak novel. Tiap novel punya folder sendiri dengan pembaca yang dibalik seperti buku |
+| `/kotak/` | Pembuat kotak hadiah untuk toko. Sudah jalan, tombolnya di laman depan masih disembunyikan |
+
+## Yang bisa diubah sendiri: `pengaturan.js`
+Buka berkasnya di GitHub, tekan ikon pensil, ubah, lalu Commit.
+- `baru`: tulisan di sebelah label "Baru".
+- `reseller.tautan`: ganti setelah produk kit reseller ada di lynk.
+- `kotak.tampil`: ubah ke `true` untuk memunculkan tombol kotak hadiah.
+- `tokoPilihan`: toko yang menandai akun kita.
+- `ga4`: ID Google Analytics. Kosong berarti tidak ada yang dihitung.
+
+## Menambah atau memperbarui novel
+Dari Novela Studio, tab Ekspor, panel **Ekspor ke laman byLia**. Jangan menulis naskah bab berbayar ke repo ini: semua isi repo bisa dibaca umum.
+Periksa kapan saja: `node alat/periksa.js`.
+
+## Mengganti lembar kotak hadiah
+1. Unggah gambar lembar (PNG atau JPG, tegak, lebar sekitar 1240 piksel) ke `kotak/lembar/`. Nama toko, kredit, dan kode QR ditambahkan otomatis, jadi gambarnya tidak perlu menyisakan tempat.
+2. Ubah `kotak/lembar/daftar.json`: judul dan nama berkas tiap lembar, lalu hapus baris `"contoh"`.
+
+Lembar yang ada sekarang adalah contoh.
+
+## Yang dihitung (setelah `ga4` diisi)
+`klik` (per tombol), `buka_bab1`, `selesai_gratis`, `klik_beli` (per novel), `kotak_dibuat`, `kotak_dibuka`, `kotak_pdf_toko`, `kotak_pdf_pelanggan`. Nama toko tidak ikut dikirim.
+
+Huruf: Baloo 2, Nunito, Playfair Display, Literata (SIL OFL). Kode QR: qrcode-generator (MIT).

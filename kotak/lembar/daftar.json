@@ -1,0 +1,30 @@
+{
+ "tema": "Teras Kos",
+ "contoh": true,
+ "lembar": [
+  {
+   "judul": "Warnai kucing di teras",
+   "berkas": "1-mewarnai.png"
+  },
+  {
+   "judul": "Antar sandal ke pintu",
+   "berkas": "2-labirin.png"
+  },
+  {
+   "judul": "Cari 8 kata",
+   "berkas": "3-cari-kata.png"
+  },
+  {
+   "judul": "Hitung, lalu tulis",
+   "berkas": "4-hitung.png"
+  },
+  {
+   "judul": "Ikuti garisnya",
+   "berkas": "5-tebalkan.png"
+  },
+  {
+   "judul": "Cari bayangannya",
+   "berkas": "6-bayangan.png"
+  }
+ ]
+}

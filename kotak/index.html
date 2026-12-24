@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kotak hadiah untuk pelanggan tokomu</title><meta name="description" content="Tulis nama tokomu, dan kotak hadiah berisi lembar aktivitas anak langsung jadi. Gratis.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Kotak hadiah untuk pelanggan tokomu"><meta property="og:description" content="Tulis nama tokomu, kotaknya langsung jadi. Gratis."><meta property="og:image" content="https://littlefindsbylia.my.id/aset/bagikan-kotak.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="../aset/ikon-192.png"><link rel="apple-touch-icon" href="../aset/ikon-180.png"><link rel="stylesheet" href="../aset/huruf.css"><link rel="stylesheet" href="kotak.css"></head>
+<body><div class="wadah"><header class="atas"><a class="merek" href="../"><img src="../aset/logo.jpg" alt="">littlefindsbylia</a></header>
+<main><div class="buat"><div class="form"><h1>Beri pelangganmu kotak hadiah</h1><p>Isinya lembar aktivitas anak, siap cetak. Namanya nama tokomu. Gratis untukmu dan pelangganmu.</p>
+<ol class="langkah"><li id="l1">Nama toko</li><li id="l2">Warna</li><li id="l3">Bagikan</li></ol>
+<form id="form" novalidate><label class="isi">Nama toko<input id="toko" maxlength="28" autocomplete="organization" placeholder="Toko Bunda Rara"></label>
+<p class="salah" id="salah" role="alert" hidden></p>
+<fieldset class="warna" id="warna"><legend>Warna kotak</legend></fieldset>
+<label class="isi">Instagram toko <small>(boleh kosong, tampil di kotak supaya pelanggan bisa mengikutimu)</small><input id="ig" maxlength="60" autocomplete="off" autocapitalize="none" placeholder="@tokobundarara"></label>
+<p style="margin:24px 0 0"><button class="tbl" id="bungkus">Bungkus kotaknya</button></p></form></div>
+<div class="panggung" id="pratinjau"></div></div>
+<section class="hasil" id="hasil" hidden tabindex="-1"><h2 id="hJudul"></h2><div class="tiga">
+<div><h3>1. Tautan kotak</h3><p>Kirim ke pelanggan, tempel di Story atau bio.</p><a class="tautan" id="tautan" target="_blank"></a><button class="tbl" id="salin">Salin tautan</button><a class="tbl garis" id="wa" target="_blank" rel="noopener">Kirim lewat WhatsApp</a></div>
+<div><h3>2. Gambar Story</h3><img id="story" alt="Pratinjau gambar Story"><button class="tbl" id="uStory">Unduh gambar Story</button><p class="kecil">Tempelkan stiker tautan di atas tulisan "Ketuk untuk membuka".</p></div>
+<div><h3>3. Lembar aktivitas</h3><p id="ketLembar"></p><button class="tbl" id="uPdf">Unduh PDF</button><h3 style="margin-top:22px">Teks siap pakai</h3><p class="salin" id="teks"></p><button class="tbl garis" id="salinTeks">Salin teks</button></div></div></section>
+<div class="dua"><div id="kabar" hidden><h2>Mau dikabari kotak berikutnya?</h2><p>Kirim tautan kotakmu lewat DM Instagram. Toko yang menandai @littlefindsbylia bisa tampil sebagai toko pilihan di laman kami.</p><button class="tbl garis" id="dm">Salin pesan, buka DM</button></div>
+<div><h2>Boleh dan tidak boleh</h2><p>Kotak ini boleh dibagikan sebanyak apa pun, asal gratis. Nama tokomu tampil bersama nama kami di setiap lembar.</p><p>Mau menjualnya dan hanya memakai nama tokomu? Itu ada di <a id="kit" data-klik="reseller_dari_kotak" href="https://lynk.id/kap29">kit reseller</a>.</p></div></div></main></div>
+<footer class="kaki"><div class="wadah">Nama tokomu hanya ada di tautan yang kamu bagikan. Kami tidak menyimpannya.</div></footer>
+<script src="../pengaturan.js"></script><script src="../aset/hitung.js"></script><script src="qrcode.js"></script><script src="kotak.js"></script><script src="buat.js"></script></body></html>

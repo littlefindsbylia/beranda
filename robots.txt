@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://littlefindsbylia.my.id/sitemap.xml
