@@ -1,30 +1,29 @@
 {
- "tema": "Teras Kos",
- "contoh": true,
+ "tema": "Bermain di Rumah",
  "lembar": [
   {
-   "judul": "Warnai kucing di teras",
-   "berkas": "1-mewarnai.png"
+   "judul": "Bentuk huruf D dari adonan",
+   "berkas": "1-adonan-huruf.png"
   },
   {
-   "judul": "Antar sandal ke pintu",
-   "berkas": "2-labirin.png"
+   "judul": "Pilah hewan dan kendaraan",
+   "berkas": "2-pilah-tempel.png"
   },
   {
-   "judul": "Cari 8 kata",
-   "berkas": "3-cari-kata.png"
+   "judul": "Hitung sampai dua puluh",
+   "berkas": "3-hitung.png"
   },
   {
-   "judul": "Hitung, lalu tulis",
-   "berkas": "4-hitung.png"
+   "judul": "Jam berapa?",
+   "berkas": "4-jam.png"
   },
   {
-   "judul": "Ikuti garisnya",
-   "berkas": "5-tebalkan.png"
+   "judul": "Labirin kembar",
+   "berkas": "5-labirin.png"
   },
   {
-   "judul": "Cari bayangannya",
-   "berkas": "6-bayangan.png"
+   "judul": "Pecahkan sandi rahasia",
+   "berkas": "6-sandi.png"
   }
  ]
 }

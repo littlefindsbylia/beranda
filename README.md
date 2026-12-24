@@ -22,9 +22,8 @@ Periksa kapan saja: `node alat/periksa.js`.
 
 ## Mengganti lembar kotak hadiah
 1. Unggah gambar lembar (PNG atau JPG, tegak, lebar sekitar 1240 piksel) ke `kotak/lembar/`. Nama toko, kredit, dan kode QR ditambahkan otomatis, jadi gambarnya tidak perlu menyisakan tempat.
-2. Ubah `kotak/lembar/daftar.json`: judul dan nama berkas tiap lembar, lalu hapus baris `"contoh"`.
+2. Ubah `kotak/lembar/daftar.json`: judul dan nama berkas tiap lembar.
 
-Lembar yang ada sekarang adalah contoh.
 
 ## Yang dihitung (setelah `ga4` diisi)
 `klik` (per tombol), `buka_bab1`, `selesai_gratis`, `klik_beli` (per novel), `kotak_dibuat`, `kotak_dibuka`, `kotak_pdf_toko`, `kotak_pdf_pelanggan`. Nama toko tidak ikut dikirim.
