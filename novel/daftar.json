@@ -2,6 +2,25 @@
  "versi": 1,
  "novel": [
   {
+   "slug": "alamat-yang-salah-di-blok-c",
+   "judul": "Alamat yang Salah di Blok C",
+   "penulis": "byLia",
+   "genre": "romansa",
+   "status": "gratis",
+   "hook": "Tiga paket nyasar dalam seminggu, tetangga sebelah sekaku pengawas ujian, dan sekotak foto lama yang alamatnya tidak masuk akal.",
+   "sinopsis": "Baru seminggu pindah ke rumah kontrakan sederhana di Blok C Nomor 14 demi menekan biaya hidup, Kirana harus berjuang menstabilkan kelas les privatnya agar tabungan sewa tahun depan tetap aman. Rencana hidup tenangnya langsung terusik oleh paket kurir yang terus salah alamat ke pagarnya, membawanya berhadapan dengan Galih, tetangga sebelah yang kaku, hemat bicara, dan terkenal menjauhi warga kompleks.\n\nKerja bakti pengosongan ruang bersama memaksa dua pribadi bertolak belakang ini bekerja sama setelah mereka menemukan kotak kaleng berkarat berisi puluhan foto lama warga, termasuk potret ganjil berlabel alamat rumah Kirana. Menelusuri pemilik foto dari warung hingga pos keamanan perlahan mencairkan jarak mereka lewat perhatian kecil yang tulus. Namun, luka lama akibat prasangka warga dan ketakutan Kirana untuk kembali kecewa mengancam kepercayaan yang baru tumbuh.\n\nSebelum tenggat renovasi balai berakhir, mampukah mereka menyibak kisah di balik kotak foto itu sekaligus berani membuka pintu bagi satu sama lain?",
+   "jumlah_bab": 16,
+   "bab_gratis": 15,
+   "ada_teks": true,
+   "estimasi": "",
+   "jadwal": "",
+   "tautan": {
+    "lynk": "",
+    "karyakarsa": ""
+   },
+   "penerbit": null
+  },
+  {
    "slug": "jadwal-jaga-sore",
    "judul": "Jadwal Jaga Sore",
    "penulis": "byLia",
