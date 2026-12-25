@@ -15,7 +15,7 @@ window.LAMAN = {
   tokoPilihan: [],
 
   // ID Google Analytics 4 (contoh 'G-ABC123XYZ'). Kosong = tidak ada yang dihitung.
-  ga4: '',
+  ga4: 'G-G4SP2LMP2N',
 
   akun: {
     instagram: 'https://www.instagram.com/littlefindsbylia',
