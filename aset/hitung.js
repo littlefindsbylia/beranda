@@ -15,5 +15,4 @@
   }
   window.hitung = (nama, data) => { if (hidup) gtag('event', nama, data || {}); };
   document.addEventListener('click', (e) => { const a = e.target.closest('[data-klik]'); if (a) hitung('klik', { tombol: a.dataset.klik }); });
-  const p = document.getElementById('privasi'); if (p && hidup) p.hidden = false;
 })();

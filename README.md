@@ -13,7 +13,7 @@ Buka berkasnya di GitHub, tekan ikon pensil, ubah, lalu Commit.
 - `baru`: tulisan di sebelah label "Baru".
 - `reseller.tautan`: ganti setelah produk kit reseller ada di lynk.
 - `kotak.tampil`: ubah ke `true` untuk memunculkan tombol kotak hadiah.
-- `traktir`: tombol Trakteer di kaki laman dan di akhir novel gratis. `tampil: false` untuk menyembunyikan keduanya.
+- `traktir`: tombol Trakteer di kaki laman dan di bawah rak novel, dan di akhir novel gratis. `tampil: false` untuk menyembunyikan semuanya.
 - `tokoPilihan`: toko yang menandai akun kita.
 - `ga4`: ID Google Analytics. Kosong berarti tidak ada yang dihitung.
 
@@ -27,6 +27,6 @@ Periksa kapan saja: `node alat/periksa.js`.
 
 
 ## Yang dihitung (setelah `ga4` diisi)
-`klik` (per tombol, termasuk `traktir` dan `traktir_novel`), `buka_bab1`, `selesai_gratis`, `klik_beli` (per novel), `kotak_dibuat`, `kotak_dibuka`, `kotak_pdf_toko`, `kotak_pdf_pelanggan`. Nama toko tidak ikut dikirim.
+`klik` (per tombol, termasuk `traktir`, `traktir_rak_novel`, dan `traktir_novel`), `buka_bab1`, `selesai_gratis`, `klik_beli` (per novel), `kotak_dibuat`, `kotak_dibuka`, `kotak_pdf_toko`, `kotak_pdf_pelanggan`. Nama toko tidak ikut dikirim.
 
 Huruf: Baloo 2, Nunito, Playfair Display, Literata (SIL OFL). Kode QR: qrcode-generator (MIT).

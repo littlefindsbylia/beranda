@@ -38,6 +38,11 @@ a:focus-visible,button:focus-visible{outline:3px solid #E07B2E;outline-offset:3p
 @media (prefers-reduced-motion:reduce){.pintu,.daun,.kartu img,.buku{transition:none}}
 #traktir{margin-top:26px;font-weight:400;--tk-ket:#B9D6D2}
 #traktir .traktir{justify-content:flex-start}
+#hak{margin-top:14px;color:#9CC1BC;font-size:15px;max-width:34em}
+#hak summary{display:inline-block;padding:9px 0;cursor:pointer;list-style:none}
+#hak summary::-webkit-details-marker{display:none}
+#hak u{margin-left:10px;text-underline-offset:3px}
+#hak p{margin:0;line-height:1.5}
 html{scroll-behavior:smooth}
 section[id]{scroll-margin-top:12px}
 [hidden]{display:none!important}
@@ -227,7 +232,7 @@ section[id]{scroll-margin-top:12px}
 <p style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.15; margin: 0; color: #FFFFFF">Sudah mau pulang? Besok mampir lagi.</p>
 <p style="margin: 8px 0 0; color: #B9D6D2">Hal kecil yang bikin hari lebih ringan.</p>
 <div id="traktir" hidden></div>
-<p id="privasi" hidden style="margin: 10px 0 0; color: #9CC1BC; font-size: 15px">Kami menghitung kunjungan dan klik, tanpa nama atau nomor.</p>
+<details id="hak"><summary>© @littlefindsbylia <u>Privasi</u></summary><p>Laman ini memakai Google Analytics dan cookie untuk menghitung kunjungan dan klik. Nama dan nomor Anda tidak kami kumpulkan.</p></details>
 </div>
 <nav aria-label="Media sosial" style="display: flex; flex-wrap: wrap; gap: 4px 26px; font-weight: 700">
 <a data-klik="instagram" href="https://www.instagram.com/littlefindsbylia" target="_blank" rel="noopener" style="color: #FFFFFF; padding: 10px 0">Instagram</a>
@@ -239,7 +244,7 @@ section[id]{scroll-margin-top:12px}
 </footer>
 </div>
 <script src="pengaturan.js"></script>
-<script src="aset/hitung.js"></script>
+<script src="aset/hitung.js?v=2"></script>
 <script src="aset/traktir.js"></script>
 <script src="aset/beranda.js"></script>
 <script src="aset/keatas.js?v=2"></script>

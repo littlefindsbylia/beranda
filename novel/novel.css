@@ -39,6 +39,7 @@ h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:500;line-heigh
 .buku-rak b{display:block;font:500 23px/1.22 'Playfair Display',Georgia,serif}
 .buku-rak em{display:block;font-style:normal;margin-top:8px;font-size:16px;line-height:1.5;color:#DAD6E8;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .buku-rak small{display:block;margin-top:10px;font-size:15px;font-weight:700;color:#F6E3B0}
+#traktir{margin-top:56px;font-weight:400;--tk-teks:#F6E3B0;--tk-garis:#8F8CB0}
 .kaki{margin-top:72px;background:#17393A;color:#E4F1EF}
 .kaki .wadah{padding:36px 20px;display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
 .kaki a{color:#fff;font-weight:700;padding:8px 0}
