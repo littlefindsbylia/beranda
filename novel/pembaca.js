@@ -287,7 +287,7 @@
   });
 
   // dimuat dari sini, bukan dari index.html, supaya ekspor ulang dari Novela Studio tidak menghilangkannya
-  const ka = document.createElement('script'); ka.src = '../../aset/keatas.js'; document.head.append(ka);
+  const ka = document.createElement('script'); ka.src = '../../aset/keatas.js?v=2'; document.head.append(ka);
   const muatTraktir = new Promise((ok) => { const s = document.createElement('script'); s.src = '../../aset/traktir.js'; s.onload = s.onerror = ok; document.head.append(s); setTimeout(ok, 3000); });
   fetch('buku.json', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return Promise.all([r.json(), muatTraktir]); }).then(([d]) => {
     N = d; BAB = d.bab || []; BEBAS = BAB.filter((b) => Array.isArray(b.isi) && b.isi.length); BEBAS.forEach((b) => { b._kata = b.isi.join(' ').split(/\s+/).length; });
