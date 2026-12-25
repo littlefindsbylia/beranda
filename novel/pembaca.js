@@ -64,9 +64,11 @@
     b._html = `<div class="kepala"><span>Bab ${b.no}</span><h2>${esc(b.judul)}</h2></div>` + b.isi.map((p) => { if (/^\s*(\*\s*){3}$/.test(p)) return '<p class="pisah">•••</p>'; const k = awal ? ' class="awal"' : ''; awal = false; return `<p${k}>${teksHtml(p)}</p>`; }).join('');
     return b._html;
   }
+  // Hanya novel yang gratis sampai tamat. Novel berbayar tetap punya satu ajakan saja: KaryaKarsa.
+  function traktir() { const T = window.LAMAN && LAMAN.traktir; return N.status === 'gratis' && T && T.tampil && window.Traktir ? Traktir.html({ teks: 'Suka ceritanya? Traktir penulisnya', tautan: T.tautan, klik: 'traktir_novel' }) : ''; }
   function halamanAkhir() {
     const kunci = BAB.filter((b) => !b.isi); const lanjut = kunci[0]; const total = N.jumlah_bab || BAB.filter((b) => b.no !== 'EPILOG').length;
-    if (N.status === 'gratis' || !lanjut) return `<div class="hal-tengah"><h2>Tamat</h2><p>Terima kasih sudah membaca sampai halaman terakhir.</p><button class="tbl" data-bagi>Kirim ke teman yang butuh cerita</button><a class="polos" href="../">Novel lain di rak</a></div>`;
+    if (N.status === 'gratis' || !lanjut) return `<div class="hal-tengah"><h2>Tamat</h2><p>Terima kasih sudah membaca sampai halaman terakhir.</p><button class="tbl" data-bagi>Kirim ke teman yang butuh cerita</button>${traktir()}<a class="polos" href="../">Novel lain di rak</a></div>`;
     const titik = total <= 24 ? `<div class="bab-ini" aria-hidden="true">${Array.from({ length: total }, (_, i) => `<i class="${i < BEBAS.length ? 'sudah' : ''}"></i>`).join('')}</div>` : '';
     return `<div class="hal-tengah"><p class="samar">Berikutnya, bab ${esc(lanjut.no)}</p><h2>${esc(lanjut.judul)}</h2>${lanjut.teaser ? `<p class="tz">${esc(lanjut.teaser)}</p>` : ''}${titik}<p class="samar">${BEBAS.length} dari ${total} bab sudah kamu baca.${lanjut.tanggal && N.status === 'ongoing' ? ` Bab ${esc(lanjut.no)}: ${esc(lanjut.tanggal)}.` : ''}</p>${tombolBeli('polos')}<button class="polos" data-bagi>Kirim ke teman</button></div>`;
   }
@@ -284,7 +286,10 @@
     const j = e.target.closest('[data-beli]'); if (j) hitung('klik_beli', { tempat: j.dataset.beli, dari: B.buka ? 'akhir_bab_gratis' : 'halaman_novel' }); return undefined;
   });
 
-  fetch('buku.json', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => {
+  // dimuat dari sini, bukan dari index.html, supaya ekspor ulang dari Novela Studio tidak menghilangkannya
+  const ka = document.createElement('script'); ka.src = '../../aset/keatas.js'; document.head.append(ka);
+  const muatTraktir = new Promise((ok) => { const s = document.createElement('script'); s.src = '../../aset/traktir.js'; s.onload = s.onerror = ok; document.head.append(s); setTimeout(ok, 3000); });
+  fetch('buku.json', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return Promise.all([r.json(), muatTraktir]); }).then(([d]) => {
     N = d; BAB = d.bab || []; BEBAS = BAB.filter((b) => Array.isArray(b.isi) && b.isi.length); BEBAS.forEach((b) => { b._kata = b.isi.join(' ').split(/\s+/).length; });
     POS = Object.assign({ pita: [] }, ambil('byLia:novel:' + SLUG, {})); if (POS.b && !BEBAS.some((b) => b.no === POS.b)) { POS.b = 0; POS.waktu = 0; }
     SET = Object.assign({ ukuran: 18, tema: 'kertas', suara: true, mode: 'balik' }, ambil('byLia:baca', {}));

@@ -4,15 +4,20 @@
   const baca = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
   const tulis = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* abaikan */ } };
 
+  // tautan ke luar laman dibuka di tab baru, tautan di dalam laman tetap di tab yang sama
+  const luar = (a) => { if (a.host === location.host) { a.removeAttribute('target'); a.removeAttribute('rel'); } else { a.target = '_blank'; a.rel = 'noopener'; } };
   // sakelar dari pengaturan.js
-  if (L.baru) { if (!L.baru.tampil) $('pilBaru').hidden = true; else { $('pilTeks').textContent = L.baru.teks; $('pilBaru').href = L.baru.tautan; } }
-  if (L.reseller) { if (!L.reseller.tampil) { $('reseller').hidden = true; document.querySelector('.ke-reseller').hidden = true; } else $('tblReseller').href = L.reseller.tautan; }
+  if (L.baru) { if (!L.baru.tampil) $('pilBaru').hidden = true; else { $('pilTeks').textContent = L.baru.teks; $('pilBaru').href = L.baru.tautan; luar($('pilBaru')); } }
+  if (L.reseller) { if (!L.reseller.tampil) { $('reseller').hidden = true; document.querySelector('.ke-reseller').hidden = true; } else { $('tblReseller').href = L.reseller.tautan; luar($('tblReseller')); } }
   $('tblKotak').hidden = !(L.kotak && L.kotak.tampil);
   if ((L.tokoPilihan || []).length) {
     const p = $('tokoPilihan'); p.append('Toko pilihan: ');
-    L.tokoPilihan.forEach((t, i) => { if (i) p.append(', '); const ig = String(t.instagram || '').replace(/[^\w.]/g, ''); const a = document.createElement(ig ? 'a' : 'span'); a.textContent = t.nama; if (ig) a.href = 'https://www.instagram.com/' + ig; p.append(a); });
+    L.tokoPilihan.forEach((t, i) => { if (i) p.append(', '); const ig = String(t.instagram || '').replace(/[^\w.]/g, ''); const a = document.createElement(ig ? 'a' : 'span'); a.textContent = t.nama; if (ig) { a.href = 'https://www.instagram.com/' + ig; luar(a); } p.append(a); });
     p.hidden = false;
   }
+
+  // tombol Traktir Pak RT di kaki laman
+  const T = L.traktir; if (window.Traktir && T && T.tampil) { const w = $('traktir'); w.innerHTML = Traktir.html({ ket: T.teks, tautan: T.tautan, klik: 'traktir' }); w.hidden = false; }
 
   // Pak RT
   const S = 'aset/pakrt-santai.webp', N = 'aset/pakrt-sinis.webp', K = 'aset/pakrt-kaget.webp';

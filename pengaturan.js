@@ -11,6 +11,9 @@ window.LAMAN = {
   // Kotak hadiah untuk toko. Halamannya sudah jalan di /kotak/. Ubah ke true untuk memunculkan tombolnya di laman depan.
   kotak: { tampil: false },
 
+  // Tombol "Traktir Pak RT" di kaki laman depan, dan "Traktir penulisnya" di halaman terakhir novel yang gratis sampai tamat.
+  traktir: { tampil: true, tautan: 'https://trakteer.id/littlefindsbylia', teks: 'Komik, video, dan gamenya gratis. Makananku tidak.' },
+
   // Toko pilihan: toko yang menandai akun kita. Contoh: [{ nama: 'Toko Bunda', instagram: 'tokobunda' }]
   tokoPilihan: [],
 

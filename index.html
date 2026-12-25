@@ -36,6 +36,8 @@ a:focus-visible,button:focus-visible{outline:3px solid #E07B2E;outline-offset:3p
 @media (max-width:700px){.navlinks,.jemuran{display:none!important}.kucing{width:150px!important}.nomor{font-size:13px!important}}
 @media (min-width:701px){.jemuran{width:min(34%,440px)!important}.jemuran+h1{max-width:min(13em,calc(66% - 24px))!important}.jemuran~p{max-width:min(34em,62%)!important}}
 @media (prefers-reduced-motion:reduce){.pintu,.daun,.kartu img,.buku{transition:none}}
+#traktir{margin-top:26px;font-weight:400;--tk-ket:#B9D6D2}
+#traktir .traktir{justify-content:flex-start}
 html{scroll-behavior:smooth}
 section[id]{scroll-margin-top:12px}
 [hidden]{display:none!important}
@@ -76,7 +78,7 @@ section[id]{scroll-margin-top:12px}
 <svg class="jemuran" aria-hidden="true" viewBox="0 0 460 250" style="position: absolute; right: 0; top: 34px; width: min(38%, 440px); height: auto"><path d="M0 26 Q230 74 460 18" fill="none" stroke="#7A4A2B" stroke-width="3"></path><g transform="rotate(4 105 50)"><path d="M62 50 L88 42 Q105 58 122 42 L148 50 L166 92 L144 101 L139 88 L139 160 L71 160 L71 88 L66 101 L44 92 Z" fill="#F0B23C"></path><path d="M139 88 L139 160 L112 160 L118 70 Z" fill="#DB9A26"></path><path d="M86 122 H124 L131 148 H79 Z" fill="#DB9A26"></path></g><g><path d="M192 58 H284 V182 H192 Z" fill="#8A5A3C"></path><path d="M208 58 V182 M230 58 V182 M252 58 V182 M270 58 V182" stroke="#6E452C" stroke-width="5"></path><path d="M192 84 H284 M192 116 H284 M192 150 H284" stroke="#C99A6B" stroke-width="4"></path></g><g transform="rotate(-6 370 44)"><path d="M338 44 L356 40 Q370 54 384 40 L402 44 L412 76 L394 80 L416 164 H324 L346 80 L328 76 Z" fill="#7C5B9C"></path><path d="M394 80 L416 164 H384 L378 60 Z" fill="#694A88"></path><g fill="#E9B8CB"><circle cx="360" cy="98" r="6"></circle><circle cx="380" cy="122" r="6"></circle><circle cx="350" cy="140" r="6"></circle><circle cx="374" cy="76" r="5"></circle></g></g><g fill="#FFF9EE"><rect x="84" y="34" width="7" height="20" rx="3"></rect><rect x="124" y="38" width="7" height="20" rx="3"></rect><rect x="200" y="46" width="7" height="20" rx="3"></rect><rect x="268" y="46" width="7" height="20" rx="3"></rect><rect x="350" y="30" width="7" height="20" rx="3"></rect><rect x="386" y="24" width="7" height="20" rx="3"></rect></g></svg>
 <h1 style="position: relative; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: clamp(40px, 6.2vw, 72px); line-height: 1.02; letter-spacing: -0.01em; margin: 0; max-width: 13em; text-wrap: balance">Mampir sebentar. Ketuk salah satu pintunya.</h1>
 <p style="margin: 14px 0 0; font-size: 19px; max-width: 34em">Game, video, komik, dan novel kecil untuk mengisi waktu luangmu. Banyak yang gratis.</p>
-<div class="pil"><a id="pilBaru" data-klik="baru" href="https://sandal.littlefindsbylia.my.id" style="display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; min-height: 44px; box-sizing: border-box; background: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 16px; text-decoration: none; color: #17393A"><span style="background: #B5481F; color: #FFFFFF; border-radius: 999px; padding: 1px 10px; font-size: 14px">Baru</span><span id="pilTeks">Sandal Emak lawan kecoak</span></a><a id="pilLanjut" hidden href="novel/"></a></div>
+<div class="pil"><a id="pilBaru" data-klik="baru" href="https://sandal.littlefindsbylia.my.id" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; min-height: 44px; box-sizing: border-box; background: #FFFFFF; border-radius: 999px; font-weight: 700; font-size: 16px; text-decoration: none; color: #17393A"><span style="background: #B5481F; color: #FFFFFF; border-radius: 999px; padding: 1px 10px; font-size: 14px">Baru</span><span id="pilTeks">Sandal Emak lawan kecoak</span></a><a id="pilLanjut" hidden href="novel/"></a></div>
 
 <div style="display: flex; flex-wrap: wrap-reverse; align-items: flex-start; column-gap: 24px; margin-top: clamp(20px, 4vw, 44px)">
 <nav aria-label="Pilih pintu" style="flex: 999 1 540px; min-width: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(8px, 1.6vw, 20px); align-items: end">
@@ -116,19 +118,19 @@ section[id]{scroll-margin-top:12px}
 <h2 style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: clamp(32px, 4.2vw, 48px); line-height: 1.05; margin: 0">Main dulu, gratis</h2>
 <p style="margin: 8px 0 28px; max-width: 36em">Langsung terbuka di browser HP. Tidak perlu memasang apa-apa.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 32px">
-<a data-klik="sandal_emak" class="kartu" href="https://sandal.littlefindsbylia.my.id" style="flex: 1.75 1 480px; min-width: min(100%, 300px); text-decoration: none; color: #17393A">
+<a data-klik="sandal_emak" class="kartu" href="https://sandal.littlefindsbylia.my.id" target="_blank" rel="noopener" style="flex: 1.75 1 480px; min-width: min(100%, 300px); text-decoration: none; color: #17393A">
 <span style="display: block; border-radius: 22px; overflow: hidden; aspect-ratio: 1200 / 630"><img loading="lazy" decoding="async" src="aset/sandal.jpg" alt="Sandal Emak: seorang ibu mengangkat sandal ke arah kecoak" style="display: block; width: 100%; height: 100%; object-fit: cover"></span>
 <span style="display: block; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.15; margin-top: 16px">Sandal Emak</span>
 <span style="display: block; margin-top: 2px">Kecoaknya bisa terbang. Sandalmu harus lebih cepat.</span>
 <span style="display: inline-flex; align-items: center; min-height: 48px; box-sizing: border-box; margin-top: 14px; padding: 0 26px; border-radius: 999px; background: #17393A; color: #FFFFFF; font-weight: 700">Main sekarang</span>
 </a>
 <div style="flex: 1 1 300px; min-width: min(100%, 280px); display: grid; gap: 28px; align-content: space-between">
-<a data-klik="mampir_dulu" class="kartu" href="https://warkop.littlefindsbylia.my.id" style="text-decoration: none; color: #17393A; display: block">
+<a data-klik="mampir_dulu" class="kartu" href="https://warkop.littlefindsbylia.my.id" target="_blank" rel="noopener" style="text-decoration: none; color: #17393A; display: block">
 <span style="display: block; border-radius: 22px; overflow: hidden; aspect-ratio: 1200 / 630"><img loading="lazy" decoding="async" src="aset/mampir.jpg" alt="Mampir Dulu, simulator warkop" style="display: block; width: 100%; height: 100%; object-fit: cover"></span>
 <span style="display: block; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 23px; line-height: 1.2; margin-top: 12px">Mampir Dulu!</span>
 <span style="display: block">Rebus mi, seduh kopi, jaga warkopmu sendiri.</span>
 </a>
-<a data-klik="sampai_gajian" class="kartu" href="https://kos.littlefindsbylia.my.id" style="text-decoration: none; color: #17393A; display: block">
+<a data-klik="sampai_gajian" class="kartu" href="https://kos.littlefindsbylia.my.id" target="_blank" rel="noopener" style="text-decoration: none; color: #17393A; display: block">
 <span style="display: block; position: relative; border-radius: 22px; overflow: hidden; aspect-ratio: 1200 / 630; background: #E8D3AC"><img loading="lazy" decoding="async" src="aset/teras.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%"><span style="position: absolute; left: 7%; top: 16%; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 25px; line-height: 1.02; color: #4A2413; background: #FFF6E2; border-radius: 14px; padding: 11px 14px 7px">Bertahan<br>Sampai Gajian</span><span style="position: absolute; right: 3%; bottom: -8%; width: 38%; aspect-ratio: 1; background: url(aset/pakrt-sinis.webp) center / contain no-repeat"></span></span>
 <span style="display: block; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 23px; line-height: 1.2; margin-top: 12px">Bertahan Sampai Gajian</span>
 <span style="display: block">Uang tipis, gajian masih lama. Untuk 13 tahun ke atas.</span>
@@ -142,24 +144,24 @@ section[id]{scroll-margin-top:12px}
 <div style="flex: 1 1 300px; min-width: 0">
 <h2 style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: clamp(32px, 4.2vw, 48px); line-height: 1.05; margin: 0">Drama besar <span style="white-space: nowrap">gara-gara</span> uang kecil</h2>
 <p style="margin: 14px 0 0">Dodo, Pak Irit, dan Bu Tagih bertahan sampai gajian. Pak RT yang bercerita, dengan sedikit sinis.</p>
-<a data-klik="youtube" href="https://www.youtube.com/@kostanggaltua" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; box-sizing: border-box; margin-top: 20px; padding: 0 26px; border-radius: 999px; background: #A83A25; color: #FFFFFF; font-weight: 700; text-decoration: none"><svg aria-hidden="true" width="16" height="18" viewBox="0 0 16 18"><path d="M1 1 L15 9 L1 17 Z" fill="#FFFFFF"></path></svg>Tonton di YouTube</a>
+<a data-klik="youtube" href="https://www.youtube.com/@kostanggaltua" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; box-sizing: border-box; margin-top: 20px; padding: 0 26px; border-radius: 999px; background: #A83A25; color: #FFFFFF; font-weight: 700; text-decoration: none"><svg aria-hidden="true" width="16" height="18" viewBox="0 0 16 18"><path d="M1 1 L15 9 L1 17 Z" fill="#FFFFFF"></path></svg>Tonton di YouTube</a>
 </div>
 <div style="flex: 2 1 480px; min-width: 0; display: grid; grid-template-columns: minmax(0, 2.05fr) minmax(0, 0.65fr); gap: 14px; align-items: stretch">
-<a data-klik="youtube" class="kartu" href="https://www.youtube.com/@kostanggaltua" aria-label="Tonton Dua Puluh Ribu Sampai Besok" style="display: block; position: relative; border-radius: 22px; overflow: hidden; aspect-ratio: 16 / 9"><img loading="lazy" decoding="async" src="aset/tonton.jpg" alt="Dodo dan Pak Irit berdebat di kamar kos" style="display: block; width: 100%; height: 100%; object-fit: cover"><span style="position: absolute; left: 50%; top: 45%; width: 68px; height: 68px; margin: -34px 0 0 -34px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="26" viewBox="0 0 16 18" style="margin-left: 5px"><path d="M1 1 L15 9 L1 17 Z" fill="#A83A25"></path></svg></span></a>
-<a data-klik="youtube" class="kartu" href="https://www.youtube.com/@kostanggaltua" aria-label="Tonton Short Utang Seribu" style="display: block; border-radius: 18px; overflow: hidden"><img loading="lazy" decoding="async" src="aset/short.jpg" alt="Dodo menggaruk kepala di warung, tulisan Utang Cuma Seribu" style="display: block; width: 100%; height: 100%; object-fit: cover"></a>
+<a data-klik="youtube" class="kartu" href="https://www.youtube.com/@kostanggaltua" target="_blank" rel="noopener" aria-label="Tonton Dua Puluh Ribu Sampai Besok" style="display: block; position: relative; border-radius: 22px; overflow: hidden; aspect-ratio: 16 / 9"><img loading="lazy" decoding="async" src="aset/tonton.jpg" alt="Dodo dan Pak Irit berdebat di kamar kos" style="display: block; width: 100%; height: 100%; object-fit: cover"><span style="position: absolute; left: 50%; top: 45%; width: 68px; height: 68px; margin: -34px 0 0 -34px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="26" viewBox="0 0 16 18" style="margin-left: 5px"><path d="M1 1 L15 9 L1 17 Z" fill="#A83A25"></path></svg></span></a>
+<a data-klik="youtube" class="kartu" href="https://www.youtube.com/@kostanggaltua" target="_blank" rel="noopener" aria-label="Tonton Short Utang Seribu" style="display: block; border-radius: 18px; overflow: hidden"><img loading="lazy" decoding="async" src="aset/short.jpg" alt="Dodo menggaruk kepala di warung, tulisan Utang Cuma Seribu" style="display: block; width: 100%; height: 100%; object-fit: cover"></a>
 </div>
 </div>
 </section>
 
 <section id="komik" style="max-width: 1180px; margin: 0 auto; padding: clamp(48px, 7vw, 92px) 20px; display: flex; flex-wrap: wrap-reverse; gap: 40px 72px; align-items: center">
 <div style="flex: 1.3 1 440px; min-width: 0; display: flex; justify-content: center; gap: clamp(14px, 3vw, 32px)">
-<a data-klik="komik_1" class="buku" href="https://kos.littlefindsbylia.my.id/komik/#vol-01" style="display: block; width: 46%; transform: rotate(-3deg)"><img loading="lazy" decoding="async" src="aset/komik-1.jpg" alt="Sampul Kasus Kos volume 1" style="display: block; width: 100%; border-radius: 6px 14px 14px 6px; box-shadow: 0 18px 34px rgba(23, 57, 58, 0.24)"></a>
-<a data-klik="komik_2" class="buku" href="https://kos.littlefindsbylia.my.id/komik/#vol-02" style="display: block; width: 46%; margin-top: 34px; transform: rotate(2.5deg)"><img loading="lazy" decoding="async" src="aset/komik-2.jpg" alt="Sampul Kasus Kos volume 2" style="display: block; width: 100%; border-radius: 6px 14px 14px 6px; box-shadow: 0 18px 34px rgba(23, 57, 58, 0.24)"></a>
+<a data-klik="komik_1" class="buku" href="https://kos.littlefindsbylia.my.id/komik/#vol-01" target="_blank" rel="noopener" style="display: block; width: 46%; transform: rotate(-3deg)"><img loading="lazy" decoding="async" src="aset/komik-1.jpg" alt="Sampul Kasus Kos volume 1" style="display: block; width: 100%; border-radius: 6px 14px 14px 6px; box-shadow: 0 18px 34px rgba(23, 57, 58, 0.24)"></a>
+<a data-klik="komik_2" class="buku" href="https://kos.littlefindsbylia.my.id/komik/#vol-02" target="_blank" rel="noopener" style="display: block; width: 46%; margin-top: 34px; transform: rotate(2.5deg)"><img loading="lazy" decoding="async" src="aset/komik-2.jpg" alt="Sampul Kasus Kos volume 2" style="display: block; width: 100%; border-radius: 6px 14px 14px 6px; box-shadow: 0 18px 34px rgba(23, 57, 58, 0.24)"></a>
 </div>
 <div style="flex: 1 1 300px; min-width: 0">
 <h2 style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: clamp(32px, 4.2vw, 48px); line-height: 1.05; margin: 0">Kasus Kos, komik yang bisa dibalik</h2>
 <p style="margin: 14px 0 0">Pohon Natal salon hilang, diganti tumpukan wig. Siapa pelakunya? Sebelas episode, gratis, untuk 13 tahun ke atas.</p>
-<a data-klik="komik_rak" href="https://kos.littlefindsbylia.my.id/komik/" style="display: inline-flex; align-items: center; min-height: 48px; box-sizing: border-box; margin-top: 20px; padding: 0 26px; border-radius: 999px; background: #17393A; color: #FFFFFF; font-weight: 700; text-decoration: none">Buka rak komik</a>
+<a data-klik="komik_rak" href="https://kos.littlefindsbylia.my.id/komik/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 48px; box-sizing: border-box; margin-top: 20px; padding: 0 26px; border-radius: 999px; background: #17393A; color: #FFFFFF; font-weight: 700; text-decoration: none">Buka rak komik</a>
 </div>
 </section>
 
@@ -193,10 +195,10 @@ section[id]{scroll-margin-top:12px}
 <h2 style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: clamp(32px, 4.2vw, 48px); line-height: 1.05; margin: 0">Untuk si kecil, bareng Pipit</h2>
 <p style="margin: 14px 0 0">Game dan lembar aktivitas, dipilih sesuai umurnya.</p>
 <div style="display: grid; gap: 14px; margin-top: 22px">
-<a data-klik="taman_main" href="https://main.littlefindsbylia.my.id" style="display: flex; gap: 16px; align-items: center; background: #FFFFFF; border-radius: 20px; padding: 14px; text-decoration: none; color: #17393A"><img loading="lazy" decoding="async" src="aset/taman.jpg" alt="" style="flex: none; width: 76px; height: 76px; border-radius: 16px; object-fit: cover"><span style="display: block; min-width: 0; line-height: 1.4"><span style="display: block; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.2">Taman Main</span><span style="display: block; font-size: 16px">Belajar sambil bermain untuk yang masih kecil.</span><span style="display: block; font-weight: 700; font-size: 16px; color: #1F6660">Coba yang gratis</span></span></a>
-<a data-klik="ruang" href="https://ruang.littlefindsbylia.my.id" style="display: flex; gap: 16px; align-items: center; background: #FFFFFF; border-radius: 20px; padding: 14px; text-decoration: none; color: #17393A"><img loading="lazy" decoding="async" src="aset/ruang.jpg" alt="" style="flex: none; width: 76px; height: 76px; border-radius: 16px; object-fit: cover"><span style="display: block; min-width: 0; line-height: 1.4"><span style="display: block; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.2">Ruang</span><span style="display: block; font-size: 16px">Delapan permainan asah otak, 9 sampai 12 tahun.</span><span style="display: block; font-weight: 700; font-size: 16px; color: #1F6660">Main gratis</span></span></a>
+<a data-klik="taman_main" href="https://main.littlefindsbylia.my.id" target="_blank" rel="noopener" style="display: flex; gap: 16px; align-items: center; background: #FFFFFF; border-radius: 20px; padding: 14px; text-decoration: none; color: #17393A"><img loading="lazy" decoding="async" src="aset/taman.jpg" alt="" style="flex: none; width: 76px; height: 76px; border-radius: 16px; object-fit: cover"><span style="display: block; min-width: 0; line-height: 1.4"><span style="display: block; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.2">Taman Main</span><span style="display: block; font-size: 16px">Belajar sambil bermain untuk yang masih kecil.</span><span style="display: block; font-weight: 700; font-size: 16px; color: #1F6660">Coba yang gratis</span></span></a>
+<a data-klik="ruang" href="https://ruang.littlefindsbylia.my.id" target="_blank" rel="noopener" style="display: flex; gap: 16px; align-items: center; background: #FFFFFF; border-radius: 20px; padding: 14px; text-decoration: none; color: #17393A"><img loading="lazy" decoding="async" src="aset/ruang.jpg" alt="" style="flex: none; width: 76px; height: 76px; border-radius: 16px; object-fit: cover"><span style="display: block; min-width: 0; line-height: 1.4"><span style="display: block; font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.2">Ruang</span><span style="display: block; font-size: 16px">Delapan permainan asah otak, 9 sampai 12 tahun.</span><span style="display: block; font-weight: 700; font-size: 16px; color: #1F6660">Main gratis</span></span></a>
 </div>
-<p style="margin: 20px 0 0"><a data-klik="toko" href="https://lynk.id/kap29" style="display: inline-flex; align-items: center; min-height: 48px; box-sizing: border-box; padding: 0 26px; border-radius: 999px; background: #1F6660; color: #FFFFFF; font-weight: 700; text-decoration: none">Lembar aktivitas di toko</a></p>
+<p style="margin: 20px 0 0"><a data-klik="toko" href="https://lynk.id/kap29" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 48px; box-sizing: border-box; padding: 0 26px; border-radius: 999px; background: #1F6660; color: #FFFFFF; font-weight: 700; text-decoration: none">Lembar aktivitas di toko</a></p>
 </div>
 <div style="flex: 1.2 1 380px; min-width: 0; position: relative">
 <img loading="lazy" decoding="async" src="aset/kecil.jpg" alt="Pipit, Pak RT, Dodo, dan Tata bermain di depan rumah kos" style="display: block; width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 28px">
@@ -209,7 +211,7 @@ section[id]{scroll-margin-top:12px}
 <div style="flex: 1.3 1 340px; min-width: 0">
 <h2 style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: clamp(32px, 4.2vw, 48px); line-height: 1.05; margin: 0">Punya toko online? Jual lagi dengan namamu.</h2>
 <p style="margin: 14px 0 0; max-width: 34em">Kit lembar aktivitas anak yang boleh dijual ulang, lengkap dengan bahan promosi dan panduan berjualan. Bisa dicetak dengan nama tokomu.</p>
-<a id="tblReseller" data-klik="reseller" href="https://lynk.id/kap29" style="display: inline-flex; align-items: center; min-height: 50px; box-sizing: border-box; margin: 22px 14px 0 0; padding: 0 28px; border-radius: 999px; background: #17393A; color: #FFFFFF; font-weight: 700; text-decoration: none">Lihat kit reseller</a><a id="tblKotak" hidden data-klik="kotak" href="kotak/" style="align-items: center; min-height: 50px; box-sizing: border-box; margin-top: 12px; color: #17393A; font-weight: 700; text-underline-offset: 5px">Coba gratis: buat kotak hadiah untuk tokomu</a><p id="tokoPilihan" hidden style="margin: 18px 0 0; max-width: 34em"></p>
+<a id="tblReseller" data-klik="reseller" href="https://lynk.id/kap29" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 50px; box-sizing: border-box; margin: 22px 14px 0 0; padding: 0 28px; border-radius: 999px; background: #17393A; color: #FFFFFF; font-weight: 700; text-decoration: none">Lihat kit reseller</a><a id="tblKotak" hidden data-klik="kotak" href="kotak/" style="align-items: center; min-height: 50px; box-sizing: border-box; margin-top: 12px; color: #17393A; font-weight: 700; text-underline-offset: 5px">Coba gratis: buat kotak hadiah untuk tokomu</a><p id="tokoPilihan" hidden style="margin: 18px 0 0; max-width: 34em"></p>
 </div>
 <svg role="img" aria-label="Tiga lembar aktivitas dengan nama toko sendiri" viewBox="0 0 460 300" style="flex: 1 1 320px; min-width: 0; width: 100%; max-width: 460px; height: auto; margin: 0 auto">
 <g transform="rotate(-10 120 170)"><rect x="42" y="66" width="158" height="212" rx="8" fill="#DDA83C"></rect><rect x="34" y="58" width="158" height="212" rx="8" fill="#FFFFFF"></rect><rect x="34" y="58" width="158" height="30" rx="8" fill="#2F7F7A"></rect><path d="M54 108 H172 V250 H54 Z M54 136 H146 M80 164 H172 M54 192 H120 M146 164 V222 M80 192 V222 M110 222 H172" fill="none" stroke="#17393A" stroke-width="5" stroke-linecap="round"></path></g>
@@ -224,19 +226,22 @@ section[id]{scroll-margin-top:12px}
 <div style="flex: 1 1 320px; min-width: 0">
 <p style="font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.15; margin: 0; color: #FFFFFF">Sudah mau pulang? Besok mampir lagi.</p>
 <p style="margin: 8px 0 0; color: #B9D6D2">Hal kecil yang bikin hari lebih ringan.</p>
+<div id="traktir" hidden></div>
 <p id="privasi" hidden style="margin: 10px 0 0; color: #9CC1BC; font-size: 15px">Kami menghitung kunjungan dan klik, tanpa nama atau nomor.</p>
 </div>
 <nav aria-label="Media sosial" style="display: flex; flex-wrap: wrap; gap: 4px 26px; font-weight: 700">
-<a data-klik="instagram" href="https://www.instagram.com/littlefindsbylia" style="color: #FFFFFF; padding: 10px 0">Instagram</a>
-<a data-klik="tiktok" href="https://www.tiktok.com/@littlefindsbyliaa" style="color: #FFFFFF; padding: 10px 0">TikTok</a>
-<a data-klik="youtube" href="https://www.youtube.com/@kostanggaltua" style="color: #FFFFFF; padding: 10px 0">YouTube</a>
-<a data-klik="facebook" href="https://www.facebook.com/ceritapakrt" style="color: #FFFFFF; padding: 10px 0">Facebook</a>
+<a data-klik="instagram" href="https://www.instagram.com/littlefindsbylia" target="_blank" rel="noopener" style="color: #FFFFFF; padding: 10px 0">Instagram</a>
+<a data-klik="tiktok" href="https://www.tiktok.com/@littlefindsbyliaa" target="_blank" rel="noopener" style="color: #FFFFFF; padding: 10px 0">TikTok</a>
+<a data-klik="youtube" href="https://www.youtube.com/@kostanggaltua" target="_blank" rel="noopener" style="color: #FFFFFF; padding: 10px 0">YouTube</a>
+<a data-klik="facebook" href="https://www.facebook.com/ceritapakrt" target="_blank" rel="noopener" style="color: #FFFFFF; padding: 10px 0">Facebook</a>
 </nav>
 </div>
 </footer>
 </div>
 <script src="pengaturan.js"></script>
 <script src="aset/hitung.js"></script>
+<script src="aset/traktir.js"></script>
 <script src="aset/beranda.js"></script>
+<script src="aset/keatas.js"></script>
 </body>
 </html>

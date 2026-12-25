@@ -122,6 +122,7 @@ body.kunci-gulir{overflow:hidden}
 .hal-tengah .tz{font:italic 500 18px/1.5 'Playfair Display',serif}
 .hal-tengah .tbl{background:var(--tinta);color:var(--kertas);width:min(100%,320px)}
 .hal-tengah .polos{color:var(--tinta)}
+.hal-tengah .traktir{margin:6px 0 2px;--tk-teks:var(--tinta);--tk-garis:var(--lembut);--tk-u:.94px}
 .bab-ini{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;max-width:260px}
 .bab-ini i{width:15px;height:6px;border-radius:9px;background:var(--tepi)}.bab-ini i.sudah{background:#C4472F}
 .bawah{flex:none;padding:6px 14px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;font-size:14px}
