@@ -3,7 +3,7 @@
    true = tampil, false = sembunyi. Teks selalu di antara tanda kutip ''. */
 window.LAMAN = {
   // Tulisan di sebelah label "Baru" di bagian atas laman.
-  baru: { tampil: true, teks: 'Sandal Emak lawan kecoak', tautan: 'https://sandal.littlefindsbylia.my.id' },
+  baru: { tampil: true, teks: 'Jadi dosen di Orang Kampus', tautan: 'https://kampus.littlefindsbylia.my.id' },
 
   // Bagian kuning "Punya toko online?". Ganti tautan setelah produk kit reseller ada di lynk.
   reseller: { tampil: true, tautan: 'https://lynk.id/kap29' },
