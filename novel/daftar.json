@@ -2,6 +2,22 @@
  "versi": 1,
  "novel": [
   {
+   "slug": "surat-hujan-di-toko-pijar",
+   "judul": "Surat Hujan di Toko Pijar",
+   "penulis": "byLia",
+   "genre": "komedi romantis",
+   "status": "segera",
+   "hook": "Bagaimana jika kotak surat kayu tua di tokomu tiba-tiba menyala setiap malam hujan pukul sembilan dan menjatuhkan surat tanpa perangko?",
+   "sinopsis": "Tarisa, pengelola Toko Tulis Pijar yang blak-blakan dan selalu berlindung di balik kalkulator, sudah cukup pusing menghitung kerugian ruko saat dihadapkan pada tenggat tiga puluh hari sebelum tokonya dijual sekaligus batas waktu tawaran kerja di luar kota. Hidupnya makin kacau ketika Baskara, penulis surat romantis yang pemalu, menerobos masuk pada malam hujan pukul sembilan dengan payung bocor, salah alamat, dan bakat terpendam menumpahkan ratusan pulpen ke lantai. Saat kotak surat kayu tua di toko itu tiba-tiba berpendar dan menjatuhkan amplop-amplop asing berisi perasaan yang lama tertahan, keduanya terpaksa menjalin kerja sama aneh setiap malam hujan untuk membantu para pelanggan canggung sekaligus menyelamatkan omzet toko. Di antara perdebatan jenaka, godaan tetangga kedai roti, dan salah paham soal amplop cinta tanpa nama, mampukah dua hati yang sama-sama enggan berterus terang ini saling jujur sebelum hujan berhenti dan tenggat pindah kota memisahkan mereka?",
+   "jumlah_bab": 0,
+   "bab_gratis": 0,
+   "ada_teks": false,
+   "estimasi": "Maret 2027",
+   "jadwal": "",
+   "tautan": {},
+   "penerbit": null
+  },
+  {
    "slug": "alamat-yang-salah-di-blok-c",
    "judul": "Alamat yang Salah di Blok C",
    "penulis": "byLia",
@@ -79,5 +95,5 @@
    "unggulan": true
   }
  ],
- "diperbarui": "2026-12-24"
+ "diperbarui": "2026-12-26"
 }
