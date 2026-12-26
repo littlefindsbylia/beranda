@@ -19,6 +19,10 @@ Buka berkasnya di GitHub, tekan ikon pensil, ubah, lalu Commit.
 
 ## Menambah atau memperbarui novel
 Dari Novela Studio, tab Ekspor, panel **Ekspor ke laman byLia**. Jangan menulis naskah bab berbayar ke repo ini: semua isi repo bisa dibaca umum.
+- Novel coming soon tampil semua di bagian paling bawah rak, tanpa batas jumlah, dari rilis terdekat. Tanpa perkiraan rilis, labelnya "Segera" dan letaknya di belakang. Tulis perkiraan rilis dengan bulan dan tahun, misalnya `Februari 2027`.
+- Laman depan menampilkan satu novel utama dan dua judul lain yang sudah bisa dibaca.
+- Kalau `novel/pembaca.js` atau `novel/novel.css` diubah, naikkan `?v=` di `novel/*/index.html` dan `VERSI_BERKAS` di `js/laman.js` Novela Studio.
+
 Periksa kapan saja: `node alat/periksa.js`.
 
 ## Mengganti lembar kotak hadiah

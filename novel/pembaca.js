@@ -11,7 +11,7 @@
   const SLUG = document.body.dataset.slug;
   const IG = (window.LAMAN && LAMAN.akun && LAMAN.akun.instagram) || 'https://www.instagram.com/littlefindsbylia';
   const tenang = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  let N, BAB, POS, SET;
+  let N, BAB, POS, SET, BEBASAN = null;
 
   const ikon = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
   const IK = { tutup: ikon('<path d="M6 6l12 12M18 6L6 18"/>'), isi: ikon('<path d="M4 6h16M4 12h16M4 18h10"/>'), aa: ikon('<path d="M3 18L8.5 5 14 18M5 13.5h7M16 18l2.7-7 2.6 7M16.8 15.8h3.8"/>'), pita: ikon('<path d="M7 4h10v16l-5-4-5 4z"/>'), kiri: ikon('<path d="M15 5l-7 7 7 7"/>'), kanan: ikon('<path d="M9 5l7 7-7 7"/>') };
@@ -22,8 +22,14 @@
     const t = N.tautan || {}; const kk = t.karyakarsa, ly = t.lynk; const g = kedua || 'tbl garis';
     if (N.status === 'tamat') return (ly ? tb('tbl', ly, 'Beli lengkap di lynk', 'lynk') + tb(g, kk, 'Atau per bab di KaryaKarsa', 'karyakarsa') : tb('tbl', kk, 'Baca sampai tamat di KaryaKarsa', 'karyakarsa'));
     if (N.status === 'ongoing') return tb('tbl', kk, 'Lanjut di KaryaKarsa', 'karyakarsa');
-    if (N.status === 'segera') return `<a class="tbl" href="${esc(IG)}" target="_blank" rel="noopener" data-klik="ikuti_ig">Ikuti Instagram, kabar rilis di sana</a>`;
+    if (N.status === 'segera') return `<a class="tbl" href="${esc(IG)}" target="_blank" rel="noopener" data-klik="ikuti_ig">Ikuti Instagram untuk kabar rilis</a>`;
     return '';
+  }
+
+  // Coming soon: ajak membaca novel yang gratis sampai tamat; kalau belum ada, ke rak
+  function sambilMenunggu() {
+    if (N.status !== 'segera') return ''; const g = BEBASAN, f = g ? `../${encodeURIComponent(g.slug)}/` : '../';
+    return `<a class="lanjut" href="${f}" data-klik="segera_baca_gratis">${g ? `<img src="${f}sampul.jpg" alt="">` : ''}<span><b>Sambil menunggu, baca yang gratis</b><small>${g ? esc(g.judul) : 'Novel lain di rak'}</small></span></a>`;
   }
 
   // ------------------------------------------------------------ halaman novel
@@ -38,7 +44,7 @@
       <div class="sisi">${ada ? `<button class="buku-besar bisa" data-buka aria-label="Buka buku ${esc(N.judul)}">` : '<div class="buku-besar">'}<span class="isi-buku"></span><img src="sampul.jpg" alt="Sampul ${esc(N.judul)}">${ada ? '</button><small>Ketuk sampulnya untuk membuka</small>' : '</div>'}</div>
       <div class="rinci"><p class="status">${st}</p><h1>${esc(N.judul)}</h1><p class="oleh">Novel ${esc(N.penulis || 'byLia')}${N.genre ? `, ${esc(N.genre)}` : ''}</p>
         ${N.hook ? `<p class="hook">${esc(N.hook)}</p>` : ''}<div class="sinopsis">${paragraf(N.sinopsis)}</div>
-        <div class="aksi">${ada ? `<button class="tbl${N.status === 'gratis' ? '' : ' garis'}" data-buka>${bacaT}</button>` : ''}${ada || N.status === 'segera' ? '' : nGratis ? tb(N.status === 'ongoing' ? 'tbl' : 'tbl garis', t.karyakarsa, `Baca ${nGratis} bab gratis di KaryaKarsa`, 'karyakarsa_gratis') : ''}${ada || N.status !== 'ongoing' ? tombolBeli('polos') : ''}</div>
+        <div class="aksi">${ada ? `<button class="tbl${N.status === 'gratis' ? '' : ' garis'}" data-buka>${bacaT}</button>` : ''}${ada || N.status === 'segera' ? '' : nGratis ? tb(N.status === 'ongoing' ? 'tbl' : 'tbl garis', t.karyakarsa, `Baca ${nGratis} bab gratis di KaryaKarsa`, 'karyakarsa_gratis') : ''}${ada || N.status !== 'ongoing' ? tombolBeli('polos') : ''}</div>${sambilMenunggu()}
         ${N.status === 'ongoing' && N.jadwal ? `<p class="kecil">${esc(N.jadwal)}</p>` : ''}
         ${N.penerbit && N.penerbit.nama ? `<p class="kecil">Diterbitkan oleh ${url(N.penerbit.tautan) ? `<a href="${url(N.penerbit.tautan)}" target="_blank" rel="noopener">${esc(N.penerbit.nama)}</a>` : esc(N.penerbit.nama)}</p>` : ''}
         <button class="polos" data-bagi>Kirim ke teman</button></div></div>
@@ -289,7 +295,8 @@
   // dimuat dari sini, bukan dari index.html, supaya ekspor ulang dari Novela Studio tidak menghilangkannya
   const ka = document.createElement('script'); ka.src = '../../aset/keatas.js?v=2'; document.head.append(ka);
   const muatTraktir = new Promise((ok) => { const s = document.createElement('script'); s.src = '../../aset/traktir.js'; s.onload = s.onerror = ok; document.head.append(s); setTimeout(ok, 3000); });
-  fetch('buku.json', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return Promise.all([r.json(), muatTraktir]); }).then(([d]) => {
+  fetch('buku.json', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return Promise.all([r.json(), muatTraktir]); }).then(async ([d]) => {
+    if (d.status === 'segera') { try { BEBASAN = (await (await fetch('../daftar.json', { cache: 'no-cache' })).json()).novel.find((n) => n.status === 'gratis' && n.slug !== SLUG) || null; } catch (e) { /* tautan ke rak saja */ } }
     N = d; BAB = d.bab || []; BEBAS = BAB.filter((b) => Array.isArray(b.isi) && b.isi.length); BEBAS.forEach((b) => { b._kata = b.isi.join(' ').split(/\s+/).length; });
     POS = Object.assign({ pita: [] }, ambil('byLia:novel:' + SLUG, {})); if (POS.b && !BEBAS.some((b) => b.no === POS.b)) { POS.b = 0; POS.waktu = 0; }
     SET = Object.assign({ ukuran: 18, tema: 'kertas', suara: true, mode: 'balik' }, ambil('byLia:baca', {}));

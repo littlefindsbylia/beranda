@@ -35,13 +35,15 @@
   const ket = (n) => n.status === 'segera' ? `Segera rilis${n.estimasi ? ', ' + n.estimasi : ''}` : n.status === 'ongoing' ? 'Sedang berjalan, bab baru di KaryaKarsa' : n.status === 'gratis' ? KET.gratis : `Sudah tamat, ${n.bab_gratis} bab pertama gratis`;
   fetch('novel/daftar.json', { cache: 'no-cache' }).then((r) => r.json()).then((d) => {
     const semua = d.novel || []; if (!semua.length) return;
-    const utama = semua.find((n) => n.unggulan) || semua.find((n) => n.status === 'tamat') || semua[0];
+    const utama = semua.find((n) => n.unggulan) || semua.find((n) => n.status === 'tamat') || semua.find((n) => n.status !== 'segera') || semua[0];
     const url = `novel/${encodeURIComponent(utama.slug)}/`;
     $('nvBuku').href = $('nvTombol').href = url; const g = $('nvBuku').querySelector('img'); g.src = url + 'sampul.jpg'; g.alt = 'Sampul novel ' + utama.judul;
     $('nvJudul').textContent = utama.judul; $('nvHook').textContent = utama.hook || ''; $('nvStatus').textContent = ket(utama);
     $('nvTombol').textContent = utama.ada_teks ? 'Baca dari bab 1, gratis' : 'Buka bukunya';
     const wadah = $('nvLain'); wadah.textContent = '';
-    semua.filter((n) => n !== utama).slice(0, 2).forEach((n) => {
+    if (semua.length > 1) $('nvSemua').textContent = `Lihat semua ${semua.length} novel`;
+    const lain = semua.filter((n) => n !== utama); // yang sudah bisa dibaca dulu, coming soon hanya pengisi
+    lain.filter((n) => n.status !== 'segera').concat(lain.filter((n) => n.status === 'segera')).slice(0, 2).forEach((n) => {
       const a = document.createElement('a'); a.className = 'nv-kecil'; a.href = `novel/${encodeURIComponent(n.slug)}/`;
       const im = document.createElement('img'); im.loading = 'lazy'; im.alt = ''; im.src = a.getAttribute('href') + 'sampul.jpg';
       const s = document.createElement('span'), b = document.createElement('b'), k = document.createElement('small'); b.textContent = n.judul; k.textContent = ket(n); s.append(b, k); a.append(im, s); wadah.append(a);
