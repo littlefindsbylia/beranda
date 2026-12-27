@@ -1,5 +1,6 @@
 /* Halaman satu novel + pembaca flipbook byLia.
-   Isi datang dari buku.json di folder novel ini. Bab terkunci hanya punya judul dan cuplikan; naskahnya tidak pernah ada di situs. */
+   Isi datang dari buku.json di folder novel ini. Bab terkunci hanya punya judul dan cuplikan.
+   Bila novel punya N.kunci, naskahnya ada di terkunci.json dalam bentuk teracak dan hanya terbuka dengan kode dari Trakteer. */
 (function () {
   'use strict';
   const $ = (s, a) => (a || document).querySelector(s);
@@ -11,15 +12,26 @@
   const SLUG = document.body.dataset.slug;
   const IG = (window.LAMAN && LAMAN.akun && LAMAN.akun.instagram) || 'https://www.instagram.com/littlefindsbylia';
   const tenang = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  let N, BAB, POS, SET, BEBASAN = null;
+  const LS_KUNCI = 'byLia:kunci:' + SLUG;
+  let N, BAB, POS, SET, BEBASAN = null, TERBUKA = false;
 
   const ikon = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
   const IK = { tutup: ikon('<path d="M6 6l12 12M18 6L6 18"/>'), isi: ikon('<path d="M4 6h16M4 12h16M4 18h10"/>'), aa: ikon('<path d="M3 18L8.5 5 14 18M5 13.5h7M16 18l2.7-7 2.6 7M16.8 15.8h3.8"/>'), pita: ikon('<path d="M7 4h10v16l-5-4-5 4z"/>'), kiri: ikon('<path d="M15 5l-7 7 7 7"/>'), kanan: ikon('<path d="M9 5l7 7-7 7"/>') };
 
   // ------------------------------------------------------------ tombol beli sesuai status
   const tb = (kelas, href, teks, asal) => (url(href) ? `<a class="${kelas}" href="${url(href)}" target="_blank" rel="noopener" data-beli="${asal}">${teks}</a>` : '');
+  const bisaKunci = () => !!(N.kunci && !TERBUKA);
+  const teksKunci = () => (N.status === 'segera' ? 'Baca duluan' : 'Buka kunci di sini') + `, ${N.kunci.mangkuk} mangkuk`;
   function tombolBeli(kedua) {
     const t = N.tautan || {}; const kk = t.karyakarsa, ly = t.lynk; const g = kedua || 'tbl garis';
+    if (TERBUKA) { // sudah membayar: jangan ditawari lagi
+      return N.status === 'segera' ? `<a class="${g}" href="${esc(IG)}" target="_blank" rel="noopener" data-klik="ikuti_ig">Kabari saya saat rilis</a>` : '';
+    }
+    if (bisaKunci()) {
+      const utama = `<button class="tbl" data-kunci>${teksKunci()}</button>`;
+      if (N.status === 'segera') return utama + `<a class="${g}" href="${esc(IG)}" target="_blank" rel="noopener" data-klik="ikuti_ig">Kabari saya saat rilis</a>`;
+      return utama + (N.status === 'tamat' ? tb(g, ly, 'Beli lengkap di lynk', 'lynk') : '') + tb(g, kk, 'Per bab di KaryaKarsa', 'karyakarsa');
+    }
     if (N.status === 'tamat') return (ly ? tb('tbl', ly, 'Beli lengkap di lynk', 'lynk') + tb(g, kk, 'Atau per bab di KaryaKarsa', 'karyakarsa') : tb('tbl', kk, 'Baca sampai tamat di KaryaKarsa', 'karyakarsa'));
     if (N.status === 'ongoing') return tb('tbl', kk, 'Lanjut di KaryaKarsa', 'karyakarsa');
     if (N.status === 'segera') return `<a class="tbl" href="${esc(IG)}" target="_blank" rel="noopener" data-klik="ikuti_ig">Ikuti Instagram untuk kabar rilis</a>`;
@@ -38,13 +50,13 @@
     const bebas = BAB.filter((b) => b.isi); const ada = bebas.length > 0; const t = N.tautan || {};
     const lanjut = ada && POS.waktu && !POS.selesai;
     const st = { tamat: 'Sudah tamat', ongoing: 'Sedang berjalan', segera: 'Segera rilis' + (N.estimasi ? ', ' + esc(N.estimasi) : ''), gratis: 'Gratis sampai tamat' }[N.status] || '';
-    const bacaT = lanjut ? `Lanjut dari bab ${POS.b}` : N.status === 'gratis' ? 'Baca sampai tamat, gratis' : `Baca ${bebas.length} bab gratis`;
+    const bacaT = TERBUKA && !lanjut ? 'Baca sekarang' : lanjut ? `Lanjut dari bab ${POS.b}` : N.status === 'gratis' ? 'Baca sampai tamat, gratis' : `Baca ${bebas.length} bab gratis`;
     const nGratis = N.bab_gratis || 0;
     $('#app').innerHTML = `<div class="novel">
       <div class="sisi">${ada ? `<button class="buku-besar bisa" data-buka aria-label="Buka buku ${esc(N.judul)}">` : '<div class="buku-besar">'}<span class="isi-buku"></span><img src="sampul.jpg" alt="Sampul ${esc(N.judul)}">${ada ? '</button><small>Ketuk sampulnya untuk membuka</small>' : '</div>'}</div>
       <div class="rinci"><p class="status">${st}</p><h1>${esc(N.judul)}</h1><p class="oleh">Novel ${esc(N.penulis || 'byLia')}${N.genre ? `, ${esc(N.genre)}` : ''}</p>
         ${N.hook ? `<p class="hook">${esc(N.hook)}</p>` : ''}<div class="sinopsis">${paragraf(N.sinopsis)}</div>
-        <div class="aksi">${ada ? `<button class="tbl${N.status === 'gratis' ? '' : ' garis'}" data-buka>${bacaT}</button>` : ''}${ada || N.status === 'segera' ? '' : nGratis ? tb(N.status === 'ongoing' ? 'tbl' : 'tbl garis', t.karyakarsa, `Baca ${nGratis} bab gratis di KaryaKarsa`, 'karyakarsa_gratis') : ''}${ada || N.status !== 'ongoing' ? tombolBeli('polos') : ''}</div>${sambilMenunggu()}
+        <div class="aksi">${ada ? `<button class="tbl${N.status === 'gratis' || TERBUKA ? '' : ' garis'}" data-buka>${bacaT}</button>` : ''}${ada || N.status === 'segera' ? '' : nGratis ? tb(N.status === 'ongoing' ? 'tbl' : 'tbl garis', t.karyakarsa, `Baca ${nGratis} bab gratis di KaryaKarsa`, 'karyakarsa_gratis') : ''}${ada || N.status !== 'ongoing' || N.kunci ? tombolBeli('polos') : ''}</div>${N.kunci ? `<p class="kecil">${TERBUKA ? `Sudah terbuka di perangkat ini.${susulan()}` : `Yang terbuka: ${isiKunci()}, dibaca di halaman ini. <button class="polos kecil-tbl" data-kunci="kode">Sudah punya kode</button>`}</p>` : ''}${TERBUKA ? '' : sambilMenunggu()}
         ${N.status === 'ongoing' && N.jadwal ? `<p class="kecil">${esc(N.jadwal)}</p>` : ''}
         ${N.penerbit && N.penerbit.nama ? `<p class="kecil">Diterbitkan oleh ${url(N.penerbit.tautan) ? `<a href="${url(N.penerbit.tautan)}" target="_blank" rel="noopener">${esc(N.penerbit.nama)}</a>` : esc(N.penerbit.nama)}</p>` : ''}
         <button class="polos" data-bagi>Kirim ke teman</button></div></div>
@@ -56,8 +68,67 @@
     if (b.isi) return `<li><button data-buka="${esc(b.no)}"><span class="no">${no}</span><span class="jd">${esc(b.judul)}</span><span class="kt">Baca</span></button></li>`;
     const gratisLuar = b.no !== 'EPILOG' && b.no <= nGratis && url(t.karyakarsa);
     if (gratisLuar) return `<li><a href="${gratisLuar}" target="_blank" rel="noopener" data-beli="karyakarsa_gratis"><span class="no">${no}</span><span class="jd">${esc(b.judul)}</span><span class="kt">Gratis</span>${tz}</a></li>`;
-    return `<li><div class="kunci"><span class="no">${no}</span><span class="jd">${esc(b.judul)}</span><span class="kt">${b.tanggal ? esc(b.tanggal) : 'Terkunci'}</span>${tz}</div></li>`;
+    if (bisaKunci() && dalamKunci(b)) return `<li><button data-kunci><span class="no">${no}</span><span class="jd">${esc(b.judul)}</span><span class="kt">Buka kunci</span>${tz}</button></li>`;
+    return `<li><div class="kunci"><span class="no">${no}</span><span class="jd">${esc(b.judul)}</span><span class="kt">${b.tanggal ? esc(b.tanggal) : N.kunci ? 'Menyusul' : 'Terkunci'}</span>${tz}</div></li>`;
   }
+
+  // ------------------------------------------------------------ buka kunci dengan kode dari Trakteer
+  const dalamKunci = (b) => (b.no === 'EPILOG' ? !!N.kunci.epilog : b.no >= N.kunci.dari && b.no <= N.kunci.sampai);
+  const utuh = () => N.kunci.sampai >= N.kunci.total;
+  const isiKunci = () => `${N.kunci.dari === 1 && utuh() ? `semua ${N.kunci.total} bab` : `bab ${N.kunci.dari} sampai ${utuh() ? 'tamat' : N.kunci.sampai}`}${N.kunci.epilog ? ' dan epilog' : ''}`;
+  const susulan = () => (utuh() ? '' : ` Baru sampai bab ${N.kunci.sampai} dari ${N.kunci.total}; bab berikutnya terbuka sendiri di sini begitu selesai.`);
+  const dariB = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  const keB = (u) => btoa(String.fromCharCode.apply(null, u));
+  const intiKode = (k) => String(k || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(-8);
+  const AAD = new TextEncoder().encode(SLUG);
+  async function kunciDariKode(kode) { // kode salah = dekripsi gagal = null
+    const k = N.kunci, S = crypto.subtle; const d = await S.importKey('raw', new TextEncoder().encode(intiKode(kode)), 'PBKDF2', false, ['deriveKey']);
+    const w = await S.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: dariB(k.garam), iterations: k.iterasi }, d, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    try { return new Uint8Array(await S.decrypt({ name: 'AES-GCM', iv: dariB(k.iv), additionalData: AAD }, w, dariB(k.bungkus))); } catch (e) { return null; }
+  }
+  let TERACAK = null;
+  async function bukaNaskah(isi) { // false = kunci tidak cocok; melempar = berkas tidak terambil
+    if (!TERACAK) { const r = await fetch('terkunci.json', { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status); TERACAK = await r.json(); }
+    let bab; try { const kk = await crypto.subtle.importKey('raw', isi, 'AES-GCM', false, ['decrypt']); bab = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: dariB(TERACAK.iv), additionalData: AAD }, kk, dariB(TERACAK.data)))); } catch (e) { return false; }
+    const baru = new Map(bab.map((b) => [b.no, b])); const adaEpilog = bab.some((b) => b.no > N.kunci.total);
+    BAB = BAB.filter((b) => !(b.no === 'EPILOG' && adaEpilog)).map((b) => { const x = baru.get(b.no); if (!x) return b; baru.delete(b.no); return Object.assign({}, b, x, { tanggal: '', teaser: '' }); }).concat([...baru.values()]);
+    if (N.status === 'segera') N.jumlah_bab = N.kunci.total; if (adaEpilog) N.jumlah_bab = N.kunci.total + 1; TERBUKA = true; susunBebas(); return true;
+  }
+  function susunBebas() { BEBAS = BAB.filter((b) => Array.isArray(b.isi) && b.isi.length); BEBAS.forEach((b) => { b._kata = b.isi.join(' ').split(/\s+/).length; }); }
+  // Kunjungan berikutnya: kunci tersimpan di perangkat. Kalau kuncinya tidak cocok lagi, kode lama dicoba sekali.
+  async function bukaDariPerangkat() {
+    const s = ambil(LS_KUNCI, null); if (!s || !N.kunci || !(window.crypto && crypto.subtle)) return;
+    try { if (s.k && await bukaNaskah(dariB(s.k))) return; const k = s.kode && await kunciDariKode(s.kode); if (k && await bukaNaskah(k)) taruh(LS_KUNCI, { k: keB(k), kode: s.kode }); } catch (e) { /* luring: coba lagi nanti */ }
+  }
+  let gerbang = null, asalFokus = null;
+  function panelKunci(dariTautan) {
+    if (!bisaKunci() || gerbang) return; const k = N.kunci; const rp = 'Rp' + String(k.harga).replace(/\B(?=(\d{3})+$)/g, '.'); asalFokus = document.activeElement;
+    gerbang = document.createElement('div'); gerbang.className = 'gerbang'; gerbang.setAttribute('role', 'dialog'); gerbang.setAttribute('aria-modal', 'true'); gerbang.setAttribute('aria-label', 'Buka kunci ' + N.judul);
+    const kode = `<form><label for="kodeKunci">Kode dari Trakteer</label><div class="isian"><input id="kodeKunci" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" maxlength="40"><button class="tbl" type="submit">Buka</button></div><p class="pesan" role="status"></p></form>`;
+    gerbang.innerHTML = `<div><button class="x" data-tutup-kunci aria-label="Tutup">${IK.tutup}</button><img src="../../aset/mangkuk.webp" alt=""><h2>${N.status === 'segera' ? 'Baca duluan' : 'Buka kunci'}: ${esc(N.judul)}</h2>
+      <p>${isiKunci().replace(/^./, (c) => c.toUpperCase())}${N.status === 'segera' ? `, sebelum rilis${N.estimasi ? ' ' + esc(N.estimasi) : ''}` : ''}. Dibaca di sini, sekali bayar.${susulan()}</p>
+      <p class="harga"><b>${k.mangkuk} mangkuk Pak RT</b> ${rp}</p>
+      <a class="tbl" href="${url(k.tautan)}" target="_blank" rel="noopener" data-ke-trakteer>Traktir di Trakteer</a><p class="kecil">Belum termasuk biaya layanan Trakteer. Kodenya muncul di sana setelah pembayaran. Kembali ke sini dan ketik kodenya.</p>${kode}</div>`;
+    document.body.append(gerbang); document.body.classList.add('kunci-gulir'); hitung('buka_panel_kunci', { dari: B.buka ? 'akhir_bab_gratis' : dariTautan ? 'tautan_trakteer' : 'halaman_novel' });
+    if (dariTautan) $('#kodeKunci', gerbang).focus(); else $('.x', gerbang).focus({ preventScroll: true });
+    gerbang.addEventListener('click', (e) => { if (e.target === gerbang || e.target.closest('[data-tutup-kunci]')) tutupKunci(); if (e.target.closest('[data-ke-trakteer]')) hitung('klik_trakteer_kunci'); });
+    gerbang.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Escape') tutupKunci(); if (e.key === 'Tab') { const f = [...gerbang.querySelectorAll('button,a,input')].filter((x) => !x.disabled); const a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } } });
+    $('form', gerbang).addEventListener('submit', cobaKode);
+  }
+  async function cobaKode(e) {
+    e.preventDefault(); const g = gerbang, i = $('#kodeKunci', g), p = $('.pesan', g), t = $('form .tbl', g); const nilai = i.value.trim(); const pesan = (x) => { p.textContent = x; };
+    if (intiKode(nilai).length < 8) return pesan('Kodenya belum lengkap. Salin persis seperti di Trakteer.');
+    if (!(window.crypto && crypto.subtle)) return pesan('Browser ini terlalu lama untuk membuka kunci. Coba di Chrome terbaru.');
+    t.disabled = true; pesan('Memeriksa kode…');
+    try {
+      const k = await kunciDariKode(nilai); if (!k) { hitung('kode_salah'); return pesan('Kodenya tidak cocok. Periksa lagi, dan pastikan kodenya untuk novel ini.'); }
+      if (!(await bukaNaskah(k))) { TERACAK = null; return pesan('Naskahnya sedang diperbarui. Coba lagi beberapa menit lagi.'); }
+      taruh(LS_KUNCI, { k: keB(k), kode: nilai }); hitung('buka_kunci_berhasil'); const dibuku = B.buka; const mulai = N.kunci.dari; tutupKunci();
+      if (dibuku) { ulang(); loncat(mulai, 0); roti('Kunci terbuka. Selamat membaca.'); } else { POS.selesai = false; gambarHalaman(); buka(mulai); }
+    } catch (x) { TERACAK = null; pesan('Naskahnya belum bisa diambil. Periksa internet, lalu tekan Buka lagi.'); } finally { t.disabled = false; }
+    return undefined;
+  }
+  function tutupKunci() { if (!gerbang) return; gerbang.remove(); gerbang = null; if (!B.buka) document.body.classList.remove('kunci-gulir'); if (location.hash === '#buka') history.replaceState(null, '', location.pathname); if (asalFokus && asalFokus.isConnected) asalFokus.focus({ preventScroll: true }); }
 
   // ------------------------------------------------------------ pembaca
   const G = 40; // jarak antarkolom
@@ -76,7 +147,7 @@
     const kunci = BAB.filter((b) => !b.isi); const lanjut = kunci[0]; const total = N.jumlah_bab || BAB.filter((b) => b.no !== 'EPILOG').length;
     if (N.status === 'gratis' || !lanjut) return `<div class="hal-tengah"><h2>Tamat</h2><p>Terima kasih sudah membaca sampai halaman terakhir.</p><button class="tbl" data-bagi>Kirim ke teman yang butuh cerita</button>${traktir()}<a class="polos" href="../">Novel lain di rak</a></div>`;
     const titik = total <= 24 ? `<div class="bab-ini" aria-hidden="true">${Array.from({ length: total }, (_, i) => `<i class="${i < BEBAS.length ? 'sudah' : ''}"></i>`).join('')}</div>` : '';
-    return `<div class="hal-tengah"><p class="samar">Berikutnya, bab ${esc(lanjut.no)}</p><h2>${esc(lanjut.judul)}</h2>${lanjut.teaser ? `<p class="tz">${esc(lanjut.teaser)}</p>` : ''}${titik}<p class="samar">${BEBAS.length} dari ${total} bab sudah kamu baca.${lanjut.tanggal && N.status === 'ongoing' ? ` Bab ${esc(lanjut.no)}: ${esc(lanjut.tanggal)}.` : ''}</p>${tombolBeli('polos')}<button class="polos" data-bagi>Kirim ke teman</button></div>`;
+    return `<div class="hal-tengah"><p class="samar">Berikutnya, bab ${esc(lanjut.no)}</p><h2>${esc(lanjut.judul)}</h2>${lanjut.teaser ? `<p class="tz">${esc(lanjut.teaser)}</p>` : ''}${TERBUKA ? '<p>Bab ini sedang disiapkan. Begitu selesai, terbuka sendiri di sini.</p>' : ''}${titik}<p class="samar">${BEBAS.length} dari ${total} bab sudah kamu baca.${lanjut.tanggal && N.status === 'ongoing' ? ` Bab ${esc(lanjut.no)}: ${esc(lanjut.tanggal)}.` : ''}</p>${tombolBeli('polos')}<button class="polos" data-bagi>Kirim ke teman</button></div>`;
   }
   const htmlJudul = () => `<div class="hal-tengah"><p class="samar">Novel</p><h2>${esc(N.judul)}</h2><p>${esc(N.penulis || 'byLia')}</p>${N.penerbit && N.penerbit.nama ? `<p class="samar">Diterbitkan oleh ${esc(N.penerbit.nama)}</p>` : ''}</div>`;
 
@@ -213,7 +284,7 @@
       const cepat = s.f / Math.max(1, performance.now() - s.t) > 0.0012; const jadi = s.f > 0.33 || (cepat && s.f > 0.07); if (jadi) bunyi(); tuntas(s.a, jadi);
     };
     addEventListener('pointerup', lepas); addEventListener('pointercancel', lepas);
-    addEventListener('keydown', (e) => { if (!B.buka) return; if (e.key === 'Escape') { const l = $('.laci', el); if (l) l.remove(); else tutup(); return; } if (SET.mode === 'gulir' || $('.laci', el)) return; if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { if (e.key === ' ' && e.target.closest('button,a')) return; e.preventDefault(); balik(1); } else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); balik(-1); } });
+    addEventListener('keydown', (e) => { if (!B.buka || gerbang) return; if (e.key === 'Escape') { const l = $('.laci', el); if (l) l.remove(); else tutup(); return; } if (SET.mode === 'gulir' || $('.laci', el)) return; if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { if (e.key === ' ' && e.target.closest('button,a')) return; e.preventDefault(); balik(1); } else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); balik(-1); } });
     let j; let ukuran = ''; addEventListener('resize', () => { if (!B.buka) return; clearTimeout(j); j = setTimeout(() => { const u = innerWidth + 'x' + innerHeight; if (u !== ukuran) { ukuran = u; ulang(); } }, 180); });
     let gj; $('.gulir', el).addEventListener('scroll', () => { clearTimeout(gj); gj = setTimeout(catatGulir, 200); }, { passive: true });
   }
@@ -248,7 +319,7 @@
     l.addEventListener('click', (e) => { const t = e.target.closest('[data-g]'); if (!t) return; const p = letakSekarang(); SET[t.dataset.g] = t.dataset.g === 'ukuran' ? +t.dataset.v : t.dataset.g === 'suara' ? t.dataset.v === 'true' : t.dataset.v; taruh('byLia:baca', SET); l.querySelectorAll(`[data-g=${t.dataset.g}]`).forEach((x) => x.classList.toggle('aktif', x === t)); gayaBaca(); if (t.dataset.g === 'suara') bunyi(); else if (t.dataset.g !== 'tema') ulang(p); });
   }
   function laciIsi() {
-    const x = letakSekarang(); const l = laci(`<h3>Daftar isi</h3><ul>${BAB.map((b) => (b.isi ? `<li><button data-ke="${b.no}" data-c="0" class="${x && x.b === b.no ? 'aktif' : ''}">Bab ${b.no}: ${esc(b.judul)}</button></li>` : `<li><div>${b.no === 'EPILOG' ? '' : `Bab ${b.no}: `}${esc(b.judul)}<small>${b.tanggal ? esc(b.tanggal) : 'Terkunci'}</small></div></li>`)).join('')}</ul>${POS.pita.length ? `<h3 style="margin-top:24px">Pita pembatas</h3><ul>${POS.pita.map((p) => `<li><button data-ke="${p.b}" data-c="${p.c}">Bab ${p.b}<small>${esc(p.cuplik)}…</small></button></li>`).join('')}</ul>` : ''}`);
+    const x = letakSekarang(); const l = laci(`<h3>Daftar isi</h3><ul>${BAB.map((b) => (b.isi ? `<li><button data-ke="${b.no}" data-c="0" class="${x && x.b === b.no ? 'aktif' : ''}">Bab ${b.no}: ${esc(b.judul)}</button></li>` : `<li><div>${b.no === 'EPILOG' ? '' : `Bab ${b.no}: `}${esc(b.judul)}<small>${b.tanggal ? esc(b.tanggal) : N.kunci && !dalamKunci(b) ? 'Menyusul' : 'Terkunci'}</small></div></li>`)).join('')}</ul>${POS.pita.length ? `<h3 style="margin-top:24px">Pita pembatas</h3><ul>${POS.pita.map((p) => `<li><button data-ke="${p.b}" data-c="${p.c}">Bab ${p.b}<small>${esc(p.cuplik)}…</small></button></li>`).join('')}</ul>` : ''}`);
     l.addEventListener('click', (e) => { const t = e.target.closest('[data-ke]'); if (!t) return; l.remove(); loncat(+t.dataset.ke, +t.dataset.c); });
   }
   function loncat(no, c) { if (SET.mode === 'gulir') gulirKe(no, c); else { clearTimeout(B.jam); $('.lembar', el).hidden = true; B.sibuk = false; tampil(halamanDari(no, c)); } }
@@ -283,11 +354,12 @@
   }
   function sembunyi() { if (!B.buka) return; if (SET.mode === 'gulir') catatGulir(); B.buka = false; clearTimeout(B.tunda); clearTimeout(B.jam); B.sibuk = false; $('.lembar', el).hidden = true; el.hidden = true; const l = $('.laci', el); if (l) l.remove(); document.body.classList.remove('kunci-gulir'); gambarHalaman(); }
   function tutup() { const h = SET.mode !== 'gulir' && halBab(); if (h) simpanPosisi(h.b, h.k); if (history.state && history.state.baca) history.back(); else { history.replaceState(null, '', location.pathname); sembunyi(); } }
-  addEventListener('popstate', () => { if (location.hash === '#baca') buka(); else sembunyi(); });
+  addEventListener('popstate', () => { if (location.hash === '#baca') buka(); else { tutupKunci(); sembunyi(); if (location.hash === '#buka') panelKunci(true); } });
 
   async function bagi() { const u = location.origin + location.pathname, t = `${N.judul}. ${N.hook || ''}`.trim(); hitung('bagikan'); try { if (navigator.share) await navigator.share({ title: N.judul, text: t, url: u }); else { await navigator.clipboard.writeText(u); (B.buka ? roti : alert)('Tautan novel tersalin.'); } } catch (e) { /* batal */ } }
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-buka]'); if (b) return buka(b.dataset.buka ? +b.dataset.buka : 0);
+    if (e.target.closest('[data-kunci]')) { const kd = e.target.closest('[data-kunci]').dataset.kunci; panelKunci(); if (kd && gerbang) $('#kodeKunci', gerbang).focus(); return undefined; }
     if (e.target.closest('[data-bagi]')) return bagi();
     const j = e.target.closest('[data-beli]'); if (j) hitung('klik_beli', { tempat: j.dataset.beli, dari: B.buka ? 'akhir_bab_gratis' : 'halaman_novel' }); return undefined;
   });
@@ -297,9 +369,9 @@
   const muatTraktir = new Promise((ok) => { const s = document.createElement('script'); s.src = '../../aset/traktir.js'; s.onload = s.onerror = ok; document.head.append(s); setTimeout(ok, 3000); });
   fetch('buku.json', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return Promise.all([r.json(), muatTraktir]); }).then(async ([d]) => {
     if (d.status === 'segera') { try { BEBASAN = (await (await fetch('../daftar.json', { cache: 'no-cache' })).json()).novel.find((n) => n.status === 'gratis' && n.slug !== SLUG) || null; } catch (e) { /* tautan ke rak saja */ } }
-    N = d; BAB = d.bab || []; BEBAS = BAB.filter((b) => Array.isArray(b.isi) && b.isi.length); BEBAS.forEach((b) => { b._kata = b.isi.join(' ').split(/\s+/).length; });
+    N = d; BAB = d.bab || []; susunBebas(); await bukaDariPerangkat();
     POS = Object.assign({ pita: [] }, ambil('byLia:novel:' + SLUG, {})); if (POS.b && !BEBAS.some((b) => b.no === POS.b)) { POS.b = 0; POS.waktu = 0; }
     SET = Object.assign({ ukuran: 18, tema: 'kertas', suara: true, mode: 'balik' }, ambil('byLia:baca', {}));
-    gambarHalaman(); if (location.hash === '#baca') buka();
+    gambarHalaman(); if (location.hash === '#baca') buka(); else if (location.hash === '#buka') { if (bisaKunci()) panelKunci(true); else history.replaceState(null, '', location.pathname); }
   }).catch(() => { /* halaman tetap menampilkan sinopsis bawaan */ });
 })();

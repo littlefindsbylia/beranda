@@ -15,17 +15,15 @@
     return th * 10000 + (bl + 1) * 100 + hr;
   }
   const kapan = (n) => (!n.estimasi ? 'Segera' : waktuRilis(n.estimasi) === Infinity ? esc(n.estimasi) : `Rilis ${esc(n.estimasi)}`);
-  const kartuSegera = (n, i, semua) => `<a class="${semua.length > 1 ? 'buku-segera' : 'buku-rak'}" href="${jalur(n)}"><img loading="lazy" src="${jalur(n)}sampul.jpg" alt="Sampul ${esc(n.judul)}"><span><b>${esc(n.judul)}</b>${n.genre ? `<em>${esc(n.genre)}</em>` : ''}<small>${kapan(n)}</small></span></a>`;
+  const kartuSegera = (n, i, semua) => `<a class="${semua.length > 1 ? 'buku-segera' : 'buku-rak'}" href="${jalur(n)}"><img loading="lazy" src="${jalur(n)}sampul.jpg" alt="Sampul ${esc(n.judul)}"><span><b>${esc(n.judul)}</b>${n.genre ? `<em>${esc(n.genre)}</em>` : ''}<small>${kapan(n)}${n.buka ? '. Bisa baca duluan' : ''}</small></span></a>`;
   fetch('daftar.json', { cache: 'no-cache' }).then((r) => r.json()).then((d) => {
     const s = d.novel || []; let h = '';
-    const l = s.map((n) => ({ n, p: baca('byLia:novel:' + n.slug) })).filter((x) => x.n.ada_teks && x.p && x.p.waktu && !x.p.selesai).sort((a, b) => b.p.waktu - a.p.waktu)[0];
+    const l = s.map((n) => ({ n, p: baca('byLia:novel:' + n.slug) })).filter((x) => (x.n.ada_teks || x.n.buka) && x.p && x.p.waktu && !x.p.selesai).sort((a, b) => b.p.waktu - a.p.waktu)[0];
     if (l) h += `<a class="lanjut" href="${jalur(l.n)}#baca"><img src="${jalur(l.n)}sampul.jpg" alt=""><span style="flex:1"><b>Lanjut baca, bab ${esc(l.p.b)}</b><small>${esc(l.n.judul)}</small><i><u style="width:${Math.max(4, Math.min(100, +l.p.persen || 0))}%"></u></i></span></a>`;
     PAPAN.forEach(([k, t]) => { const x = s.filter((n) => n.status === k); if (!x.length) return; h += `<section class="papan${x.length > 1 ? ' lebar' : ''}"><h2>${t}</h2><div class="isi">${x.map((n) => `<a class="buku-rak" href="${jalur(n)}"><img loading="lazy" src="${jalur(n)}sampul.jpg" alt="Sampul ${esc(n.judul)}"><span><b>${esc(n.judul)}</b><em>${esc(n.hook || n.sinopsis)}</em><small>${ajak[k](n)}</small></span></a>`).join('')}</div></section>`; });
     // Segera rilis: semua judul tampil, dari rilis terdekat. Dua judul atau lebih = deretan sampul; satu judul = kartu biasa supaya sejajar dengan papan di sebelahnya
     const segera = s.filter((n) => n.status === 'segera').map((n, i) => ({ n, i, w: waktuRilis(n.estimasi) })).sort((a, b) => (a.w === b.w ? a.i - b.i : a.w < b.w ? -1 : 1)).map((x) => x.n);
     if (segera.length) h += `<section class="papan segera${segera.length > 1 ? ' lebar' : ''}"><h2>Segera rilis</h2><div class="${segera.length > 1 ? 'deret' : 'isi'}">${segera.map(kartuSegera).join('')}</div></section>`;
     document.getElementById('rak').innerHTML = h;
-    const T = window.LAMAN && LAMAN.traktir, w = document.getElementById('traktir');
-    if (w && T && T.tampil && window.Traktir) { w.innerHTML = Traktir.html({ teks: 'Traktir penulisnya', tautan: T.tautan, klik: 'traktir_rak_novel' }); w.hidden = false; }
   }).catch(() => { document.getElementById('rak').innerHTML = '<p class="redup">Rak belum bisa dimuat. Coba muat ulang halaman ini.</p>'; });
 })();

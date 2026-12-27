@@ -55,7 +55,6 @@ h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:500;line-heigh
 @media(min-width:600px) and (max-width:799.98px){.deret{--k:3;--c:24px}.buku-segera:nth-child(3n+1)::before{width:calc(var(--k)*100% + (var(--k) - 1)*var(--c));background:#7A5238;box-shadow:0 10px 18px rgba(8,10,28,.35)}}
 @media(min-width:800px) and (max-width:999.98px){.deret{--k:4;--c:26px}.buku-segera:nth-child(4n+1)::before{width:calc(var(--k)*100% + (var(--k) - 1)*var(--c));background:#7A5238;box-shadow:0 10px 18px rgba(8,10,28,.35)}}
 @media(min-width:1000px){.deret{--k:5;--c:28px}.buku-segera:nth-child(5n+1)::before{width:calc(var(--k)*100% + (var(--k) - 1)*var(--c));background:#7A5238;box-shadow:0 10px 18px rgba(8,10,28,.35)}}
-#traktir{margin-top:56px;font-weight:400;--tk-teks:#F6E3B0;--tk-garis:#8F8CB0}
 .kaki{margin-top:72px;background:#17393A;color:#E4F1EF}
 .kaki .wadah{padding:36px 20px;display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
 .kaki a{color:#fff;font-weight:700;padding:8px 0}
@@ -93,6 +92,29 @@ h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:500;line-heigh
 .daftar-bab .kt{font-size:15px;color:#F6E3B0;white-space:nowrap}
 .daftar-bab .kunci .jd{font-weight:400;color:#DAD6E8}.daftar-bab .kunci .kt{color:#A9A5C6}
 .daftar-bab .tz{grid-column:2/-1;font-size:15.5px;color:#BDB9D4;font-style:italic}
+
+.kecil-tbl{padding:4px 0;font-size:inherit}
+.daftar-bab button[data-kunci] .kt::before{content:'';display:inline-block;width:11px;height:9px;margin-right:7px;border-radius:2px;background:currentColor;box-shadow:0 -5px 0 -2px #2B2F4F,0 -6px 0 -1px currentColor}
+
+/* panel buka kunci */
+.gerbang{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(12,14,30,.66);overflow:auto}
+.gerbang>div{position:relative;margin:auto;width:min(100%,440px);padding:26px 24px 22px;border-radius:22px;background:#FCF8EF;color:#2B2622;text-align:center}
+.gerbang img{display:block;width:104px;height:auto;margin:0 auto 12px}
+.gerbang h2{font-size:25px}
+.gerbang p{margin:10px 0 0}
+.gerbang .harga{margin:14px 0}.gerbang .harga b{font-size:19px;margin-right:6px}
+.gerbang .tbl{background:#2B2F4F;color:#fff}.gerbang .tbl:hover{background:#3A3F66}.gerbang .tbl:disabled{opacity:.55}
+.gerbang>div>.tbl{width:100%}
+.gerbang .kecil{color:#6B6055}
+.gerbang form{margin-top:16px;padding-top:16px;border-top:1px solid #E6DBC6;text-align:left}
+.gerbang label{display:block;font-weight:700;margin-bottom:6px}
+.gerbang .isian{display:flex;gap:8px}
+.gerbang input{flex:1;min-width:0;height:50px;padding:0 14px;border:2px solid #B9AB94;border-radius:14px;background:#fff;color:#2B2622;font:700 17px/1 'Nunito',sans-serif;text-transform:uppercase}
+.gerbang input::placeholder{color:#A89B88;font-weight:400}
+.gerbang input:focus{outline:3px solid #F0B23C;outline-offset:1px}
+.gerbang .pesan{min-height:1.6em;font-size:15px}
+.gerbang .x{position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;background:none;border-radius:12px;display:grid;place-items:center}
+.gerbang .x svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 
 /* pembaca */
 .baca{--kertas:#FCF8EF;--tinta:#2B2622;--lembut:#8B8072;--meja:#D9CDB8;--bar:#3B3027;--tepi:#E6DBC6;position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:var(--meja);color:var(--bar);overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
