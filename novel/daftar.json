@@ -74,7 +74,9 @@
    "penerbit": {
     "nama": "LARAYA",
     "tautan": "https://larayabooks.com/buku/menghitung-pulang-di-kotabaru/"
-   }
+   },
+   "unggulan": true,
+   "buka": 6
   },
   {
    "slug": "pacar-pinjaman-di-musim-kondangan",
@@ -94,7 +96,6 @@
     "karyakarsa": "https://karyakarsa.com/bylia/series/pacar-pinjaman-di-musim-kondangan?utm_source=searchpage&utm_medium=search_catalogue&utm_campaign=tab_series"
    },
    "penerbit": null,
-   "unggulan": true,
    "buka": 5
   }
  ],
