@@ -1,6 +1,9 @@
 /* Halaman satu novel + pembaca flipbook byLia.
    Isi datang dari buku.json di folder novel ini. Bab terkunci hanya punya judul dan cuplikan.
-   Bila novel punya N.kunci, naskahnya ada di terkunci.json dalam bentuk teracak dan hanya terbuka dengan kode dari Trakteer. */
+   Bila novel punya N.kunci, naskahnya ada di terkunci.json dalam bentuk teracak. Cara membukanya (N.kunci.cara):
+   traktir = pembaca membuka Trakteer, lalu kembali; kunci naskahnya ada di buku.json, pembayarannya tidak bisa diperiksa dari sini.
+   dm      = kode dikirim lewat DM Instagram. Novel "segera" selalu dm, juga berkas lama yang belum punya cara.
+   (tanpa cara, sudah rilis) = berkas lama: kode dari Trakteer dengan harga tetap, sampai dikirim ulang dari Novela Studio. */
 (function () {
   'use strict';
   const $ = (s, a) => (a || document).querySelector(s);
@@ -12,7 +15,8 @@
   const SLUG = document.body.dataset.slug;
   const IG = (window.LAMAN && LAMAN.akun && LAMAN.akun.instagram) || 'https://www.instagram.com/littlefindsbylia';
   const tenang = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const LS_KUNCI = 'byLia:kunci:' + SLUG;
+  const LS_KUNCI = 'byLia:kunci:' + SLUG, LS_TRAKTIR = 'byLia:traktir:' + SLUG;
+  const DM = 'https://ig.me/m/' + (IG.replace(/[?#].*$/, '').split('/').filter(Boolean).pop() || 'littlefindsbylia');
   let N, BAB, POS, SET, BEBASAN = null, TERBUKA = false;
 
   const ikon = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
@@ -21,21 +25,35 @@
   // ------------------------------------------------------------ tombol beli sesuai status
   const tb = (kelas, href, teks, asal) => (url(href) ? `<a class="${kelas}" href="${url(href)}" target="_blank" rel="noopener" data-beli="${asal}">${teks}</a>` : '');
   const bisaKunci = () => !!(N.kunci && !TERBUKA);
+  const cara = () => (!N.kunci ? '' : N.status === 'segera' ? 'dm' : N.kunci.cara || 'lama');
   const rupiah = () => 'Rp' + String(N.kunci.harga).replace(/\B(?=(\d{3})+$)/g, '.');
-  const teksKunci = () => `${N.status === 'segera' ? 'Baca sekarang' : 'Buka kunci'}, ${rupiah()}`;
-  // Kartu ajakan di halaman novel: Pak RT yang bergerak menjaga kuncinya, mangkuknya terisi saat tombolnya ditekan
+  // Tombol utama sesuai cara buka. Tautannya tetap tautan biasa supaya jalan juga di browser dalam Instagram dan Threads.
+  function pembuka() {
+    const c = cara(), T = window.LAMAN && LAMAN.traktir;
+    if (c === 'traktir') return { teks: 'Traktir seikhlasnya, lalu baca', tautan: url(T && T.tautan) ? T.tautan : 'https://trakteer.id/littlefindsbylia', data: 'data-ke-traktir' };
+    if (c === 'dm') return { teks: N.status === 'segera' ? 'Mau baca duluan? DM kami' : 'Mau lanjut baca? DM kami', tautan: DM, data: 'data-ke-dm' };
+    return { kunci: true, teks: `Buka kunci, ${rupiah()}` };
+  }
+  const tombolBiasa = (o) => (o.kunci ? `<button class="tbl" data-kunci>${o.teks}</button>` : `<a class="tbl" href="${esc(o.tautan)}" target="_blank" rel="noopener" ${o.data}>${o.teks}</a>`);
+  const tombolKembali = () => `<div class="kembali" data-kembali${menunggu() ? '' : ' hidden'}><button class="tbl" data-sudah-kembali>Sudah kembali? Buka novelnya</button><p role="status"></p></div>`;
+  const kabarDM = () => '<p class="kabar-dm" role="status" hidden></p>';
+  // Kartu ajakan di halaman novel: Pak RT yang bergerak menjaga kuncinya, makanannya terisi saat tombolnya ditekan
   function kartuKunci() {
     if (!bisaKunci()) return ''; const sg = N.status === 'segera'; const isi = isiKunci().replace(/^./, (c) => c.toUpperCase());
-    const tombol = window.Traktir && Traktir.tombol ? Traktir.tombol({ kunci: true, teks: teksKunci() }) : `<button class="tbl" data-kunci>${teksKunci()}</button>`;
-    return `<section class="traktir kartu-kunci">${window.Traktir && Traktir.gambar ? Traktir.gambar() : ''}<div class="kk-teks"><h2>${sg ? 'Baca duluan sebelum rilis' : 'Kuncinya dijaga Pak RT'}</h2><p>${isi} ${sg ? `sudah bisa kamu baca sekarang${N.estimasi ? `, tanpa menunggu ${esc(N.estimasi)}` : ''}.` : 'langsung terbuka di sini.'}${susulan()}</p></div>${tombol}<p class="kk-kecil">Bayarnya ${N.kunci.mangkuk} makanan kucing di Trakteer, sekali saja. <button class="polos kecil-tbl" data-kunci="kode">Sudah punya kode</button></p></section>`;
+    const c = cara(), o = pembuka(); const tombol = window.Traktir && Traktir.tombol ? Traktir.tombol(o) : tombolBiasa(o); const kode = '<button class="polos kecil-tbl" data-kunci="kode">Sudah punya kode?</button>';
+    const bawah = c === 'traktir' ? `<p class="kk-kecil">Setelah dari Trakteer, kembali ke sini. Novelnya langsung terbuka dan dibaca di website ini.</p>${tombolKembali()}`
+      : c === 'dm' ? `<p class="kk-kecil">Judul novelnya ikut tersalin, tinggal tempel di DM Instagram.</p>${kabarDM()}<p class="kk-kecil">${kode}</p>`
+        : `<p class="kk-kecil">Bayarnya ${N.kunci.mangkuk} makanan kucing di Trakteer, sekali saja. ${kode}</p>`;
+    return `<section class="traktir kartu-kunci">${window.Traktir && Traktir.gambar ? Traktir.gambar() : ''}<div class="kk-teks"><h2>${sg ? 'Baca duluan sebelum rilis' : 'Kuncinya dijaga Pak RT'}</h2><p>${isi} ${sg ? `sudah siap dibaca${N.estimasi ? `, tanpa menunggu ${esc(N.estimasi)}` : ''}.` : `terbuka ${c === 'traktir' ? 'setelah kamu traktir Pak RT. Jumlahnya seikhlasnya' : c === 'dm' ? 'di sini dengan kode yang kami kirim lewat DM' : 'langsung di sini'}.`}${susulan()}</p></div>${tombol}${bawah}</section>`;
   }
   function tombolBeli(kedua, tanpaKunci) {
     const t = N.tautan || {}; const kk = t.karyakarsa, ly = t.lynk; const g = kedua || 'tbl garis';
-    if (TERBUKA) { // sudah membayar: jangan ditawari lagi
+    if (TERBUKA) { // sudah membayar: jangan ditawari lagi. Yang mentraktir seikhlasnya tetap melihat edisi lengkap dan KaryaKarsa.
+      if (cara() === 'traktir') return (N.status === 'tamat' ? tb(g, ly, 'Beli lengkap di lynk', 'lynk') : '') + tb(g, kk, 'Per bab di KaryaKarsa', 'karyakarsa');
       return N.status === 'segera' ? `<a class="${g}" href="${esc(IG)}" target="_blank" rel="noopener" data-klik="ikuti_ig">Kabari saya saat rilis</a>` : '';
     }
     if (bisaKunci()) {
-      const utama = tanpaKunci ? '' : window.Traktir && Traktir.tombol ? Traktir.html({ kunci: true, ket: 'Kuncinya dijaga Pak RT', teks: teksKunci() }) : `<button class="tbl" data-kunci>${teksKunci()}</button>`;
+      const o = pembuka(), c = cara(); const utama = tanpaKunci ? '' : (window.Traktir && Traktir.tombol ? Traktir.html(Object.assign({ ket: 'Kuncinya dijaga Pak RT' }, o)) : tombolBiasa(o)) + (c === 'traktir' ? tombolKembali() : c === 'dm' ? kabarDM() + '<button class="polos" data-kunci="kode">Sudah punya kode?</button>' : '');
       if (N.status === 'segera') return utama + `<a class="${g}" href="${esc(IG)}" target="_blank" rel="noopener" data-klik="ikuti_ig">Kabari saya saat rilis</a>`;
       return utama + (N.status === 'tamat' ? tb(g, ly, 'Beli lengkap di lynk', 'lynk') : '') + tb(g, kk, 'Per bab di KaryaKarsa', 'karyakarsa');
     }
@@ -79,7 +97,7 @@
     return `<li><div class="kunci"><span class="no">${no}</span><span class="jd">${esc(b.judul)}</span><span class="kt">${b.tanggal ? esc(b.tanggal) : N.kunci ? 'Menyusul' : 'Terkunci'}</span>${tz}</div></li>`;
   }
 
-  // ------------------------------------------------------------ buka kunci dengan kode dari Trakteer
+  // ------------------------------------------------------------ buka kunci
   const dalamKunci = (b) => (b.no === 'EPILOG' ? !!N.kunci.epilog : b.no >= N.kunci.dari && b.no <= N.kunci.sampai);
   const utuh = () => N.kunci.sampai >= N.kunci.total;
   const isiKunci = () => `${N.kunci.dari === 1 && utuh() ? `semua ${N.kunci.total} bab` : `bab ${N.kunci.dari} sampai ${utuh() ? 'tamat' : N.kunci.sampai}`}${N.kunci.epilog ? ' dan epilog' : ''}`;
@@ -105,32 +123,65 @@
   // Kunjungan berikutnya: kunci tersimpan di perangkat. Kalau kuncinya tidak cocok lagi, kode lama dicoba sekali.
   async function bukaDariPerangkat() {
     const s = ambil(LS_KUNCI, null); if (!s || !N.kunci || !(window.crypto && crypto.subtle)) return;
-    try { if (s.k && await bukaNaskah(dariB(s.k))) return; const k = s.kode && await kunciDariKode(s.kode); if (k && await bukaNaskah(k)) taruh(LS_KUNCI, { k: keB(k), kode: s.kode }); } catch (e) { /* luring: coba lagi nanti */ }
+    try { if (cara() === 'traktir') { if (await bukaNaskah(dariB(N.kunci.isi))) taruh(LS_KUNCI, Object.assign({}, s, { k: N.kunci.isi })); return; } if (s.k && await bukaNaskah(dariB(s.k))) return; const k = s.kode && await kunciDariKode(s.kode); if (k && await bukaNaskah(k)) taruh(LS_KUNCI, { k: keB(k), kode: s.kode }); } catch (e) { /* luring: coba lagi nanti */ }
+  }
+  // --- traktir seikhlasnya: kepergian ke Trakteer dicatat di perangkat, karena browser dalam aplikasi sering memuat ulang halaman saat kembali
+  let kunjungan = null, pergi = false, membuka = false;
+  const menunggu = () => kunjungan || ambil(LS_TRAKTIR, null);
+  const pesanKembali = (t) => document.querySelectorAll('[data-kembali] p').forEach((x) => { x.textContent = t; });
+  function keTraktir() {
+    kunjungan = { w: Date.now(), buku: B.buka }; taruh(LS_TRAKTIR, kunjungan); hitung('traktir_novel_ditekan', { dari: gerbang ? 'panel' : B.buka ? 'akhir_bab_gratis' : 'halaman_novel' });
+    document.querySelectorAll('[data-kembali]').forEach((x) => { x.hidden = false; });
+  }
+  async function bukaSetelahTraktir() {
+    const s = menunggu(); if (!s || !N || TERBUKA || membuka || cara() !== 'traktir') return false; membuka = true; pesanKembali('Membuka…');
+    try {
+      if (!(window.crypto && crypto.subtle)) { pesanKembali('Browser ini terlalu lama untuk membuka novelnya. Coba di Chrome terbaru.'); return false; }
+      if (!(await bukaNaskah(dariB(N.kunci.isi)))) { TERACAK = null; pesanKembali('Naskahnya sedang diperbarui. Coba lagi beberapa menit lagi.'); return false; }
+    } catch (e) { TERACAK = null; pesanKembali('Naskahnya belum bisa diambil. Periksa internet, lalu tekan lagi.'); return false; } finally { membuka = false; }
+    taruh(LS_KUNCI, { k: N.kunci.isi, traktir: 1 }); kunjungan = null; try { localStorage.removeItem(LS_TRAKTIR); } catch (e) { /* mode privat */ } hitung('terbuka_setelah_traktir'); tutupKunci();
+    const teks = utuh() ? 'Semua bab sudah terbuka. Selamat membaca.' : `Sampai bab ${N.kunci.sampai} sudah terbuka. Selamat membaca.`; const sudahHabis = s.buku || (POS.ga && POS.ga.selesai_gratis);
+    if (B.buka) { ulang(); loncat(N.kunci.dari, 0); } else { gambarHalaman(); await buka(sudahHabis ? N.kunci.dari : 0); } roti(teks, null, null, 5000); return true;
+  }
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { pergi = !!menunggu(); } else if (pergi) { pergi = false; bukaSetelahTraktir(); } });
+  addEventListener('pageshow', (e) => { if (e.persisted) bukaSetelahTraktir(); });
+
+  // --- DM Instagram: pesannya disalin dulu, karena tautan DM tidak bisa membawa isi pesan
+  function salin(t) {
+    const f = document.activeElement, a = document.createElement('textarea'); a.value = t; a.readOnly = true; a.style.cssText = 'position:fixed;left:0;top:0;opacity:0;font-size:16px'; (gerbang || document.body).append(a); let ok = false;
+    try { a.select(); a.setSelectionRange(0, t.length); ok = document.execCommand('copy'); } catch (e) { /* coba cara kedua */ } a.remove(); if (f && f.focus) f.focus({ preventScroll: true });
+    return ok ? Promise.resolve(true) : navigator.clipboard ? navigator.clipboard.writeText(t).then(() => true, () => false) : Promise.resolve(false);
+  }
+  function keDM() {
+    const t = `Halo byLia, saya mau ${N.status === 'segera' ? 'baca duluan' : 'lanjut baca'} novel "${N.judul}".`; hitung('dm_novel_ditekan', { dari: gerbang ? 'panel' : B.buka ? 'akhir_bab_gratis' : 'halaman_novel' });
+    salin(t).then((ok) => document.querySelectorAll('.kabar-dm').forEach((x) => { x.textContent = ok ? `Pesan ini sudah tersalin, tempel di DM: ${t}` : `Tulis pesan ini di DM: ${t}`; x.hidden = false; }));
   }
   let gerbang = null, asalFokus = null;
   function panelKunci(dariTautan) {
-    if (!bisaKunci() || gerbang) return; const k = N.kunci; asalFokus = document.activeElement;
+    if (!bisaKunci() || gerbang) return; const k = N.kunci, c = cara(), sg = N.status === 'segera', o = pembuka(); asalFokus = document.activeElement;
     gerbang = document.createElement('div'); gerbang.className = 'gerbang'; gerbang.setAttribute('role', 'dialog'); gerbang.setAttribute('aria-modal', 'true'); gerbang.setAttribute('aria-label', 'Buka kunci ' + N.judul);
-    const kode = `<form><label for="kodeKunci">Kode dari Trakteer</label><div class="isian"><input id="kodeKunci" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" maxlength="40"><button class="tbl" type="submit">Buka</button></div><p class="pesan" role="status"></p></form>`;
-    gerbang.innerHTML = `<div><button class="x" data-tutup-kunci aria-label="Tutup">${IK.tutup}</button><img src="../../aset/mangkuk.webp" alt=""><h2>${N.status === 'segera' ? 'Baca duluan' : 'Buka kunci'}: ${esc(N.judul)}</h2>
-      <p>${isiKunci().replace(/^./, (c) => c.toUpperCase())}${N.status === 'segera' ? `, sebelum rilis${N.estimasi ? ' ' + esc(N.estimasi) : ''}` : ''}. Dibaca di sini, sekali bayar.${susulan()}</p>
-      <p class="harga"><b>${rupiah()}</b> ${k.mangkuk} makanan kucing</p>
-      <a class="tbl" href="${url(k.tautan)}" target="_blank" rel="noopener" data-ke-trakteer>Kasih makan Pak RT di Trakteer</a><p class="kecil">Belum termasuk biaya layanan Trakteer. Kodenya muncul di sana setelah pembayaran. Kembali ke sini dan ketik kodenya.</p>${kode}</div>`;
+    const kode = `<form><label for="kodeKunci">${c === 'dm' ? 'Sudah punya kode? Ketik di sini' : 'Kode dari Trakteer'}</label><div class="isian"><input id="kodeKunci" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" maxlength="40"><button class="tbl" type="submit">Buka</button></div><p class="pesan" role="status"></p></form>`;
+    gerbang.innerHTML = `<div><button class="x" data-tutup-kunci aria-label="Tutup">${IK.tutup}</button><img src="../../aset/mangkuk.webp" alt=""><h2>${sg ? 'Baca duluan' : 'Buka kunci'}: ${esc(N.judul)}</h2>
+      <p>${isiKunci().replace(/^./, (x) => x.toUpperCase())}${sg ? `, sebelum rilis${N.estimasi ? ' ' + esc(N.estimasi) : ''}` : ''}. ${c === 'traktir' ? 'Traktir Pak RT seikhlasnya di Trakteer, lalu kembali ke sini.' : c === 'dm' ? 'Kirim DM ke kami, nanti kami balas dengan cara mendapatkan kodenya.' : 'Dibaca di sini, sekali bayar.'}${susulan()}</p>
+      ${c === 'traktir' ? `${tombolBiasa(o)}<p class="kecil">Novelnya langsung terbuka saat kamu kembali, dan dibaca di website ini.</p>${tombolKembali()}`
+    : c === 'dm' ? `${tombolBiasa(o)}<p class="kecil">Judul novelnya ikut tersalin, tinggal tempel di DM Instagram.</p>${kabarDM()}${kode}`
+      : `<p class="harga"><b>${rupiah()}</b> ${k.mangkuk} makanan kucing</p>
+      <a class="tbl" href="${url(k.tautan)}" target="_blank" rel="noopener" data-ke-trakteer>Kasih makan Pak RT di Trakteer</a><p class="kecil">Belum termasuk biaya layanan Trakteer. Kodenya muncul di sana setelah pembayaran. Kembali ke sini dan ketik kodenya.</p>${kode}`}</div>`;
     document.body.append(gerbang); document.body.classList.add('kunci-gulir'); hitung('buka_panel_kunci', { dari: B.buka ? 'akhir_bab_gratis' : dariTautan ? 'tautan_trakteer' : 'halaman_novel' });
-    if (dariTautan) $('#kodeKunci', gerbang).focus(); else $('.x', gerbang).focus({ preventScroll: true });
+    if (dariTautan && $('#kodeKunci', gerbang)) $('#kodeKunci', gerbang).focus(); else $('.x', gerbang).focus({ preventScroll: true });
     gerbang.addEventListener('click', (e) => { if (e.target === gerbang || e.target.closest('[data-tutup-kunci]')) tutupKunci(); if (e.target.closest('[data-ke-trakteer]')) hitung('klik_trakteer_kunci'); });
     gerbang.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Escape') tutupKunci(); if (e.key === 'Tab') { const f = [...gerbang.querySelectorAll('button,a,input')].filter((x) => !x.disabled); const a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } } });
-    $('form', gerbang).addEventListener('submit', cobaKode);
+    if ($('form', gerbang)) $('form', gerbang).addEventListener('submit', cobaKode);
   }
   async function cobaKode(e) {
     e.preventDefault(); const g = gerbang, i = $('#kodeKunci', g), p = $('.pesan', g), t = $('form .tbl', g); const nilai = i.value.trim(); const pesan = (x) => { p.textContent = x; };
-    if (intiKode(nilai).length < 8) return pesan('Kodenya belum lengkap. Salin persis seperti di Trakteer.');
+    if (intiKode(nilai).length < 8) return pesan('Kodenya belum lengkap. Salin persis seperti yang kamu terima.');
     if (!(window.crypto && crypto.subtle)) return pesan('Browser ini terlalu lama untuk membuka kunci. Coba di Chrome terbaru.');
     t.disabled = true; pesan('Memeriksa kode…');
     try {
       const k = await kunciDariKode(nilai); if (!k) { hitung('kode_salah'); return pesan('Kodenya tidak cocok. Periksa lagi, dan pastikan kodenya untuk novel ini.'); }
       if (!(await bukaNaskah(k))) { TERACAK = null; return pesan('Naskahnya sedang diperbarui. Coba lagi beberapa menit lagi.'); }
-      taruh(LS_KUNCI, { k: keB(k), kode: nilai }); hitung('buka_kunci_berhasil'); const dibuku = B.buka; const mulai = N.kunci.dari; tutupKunci();
+      taruh(LS_KUNCI, { k: keB(k), kode: nilai }); hitung('buka_kunci_berhasil', { cara: cara() }); const dibuku = B.buka; const mulai = N.kunci.dari; tutupKunci();
       if (dibuku) { ulang(); loncat(mulai, 0); roti('Kunci terbuka. Selamat membaca.'); } else { POS.selesai = false; gambarHalaman(); buka(mulai); }
     } catch (x) { TERACAK = null; pesan('Naskahnya belum bisa diambil. Periksa internet, lalu tekan Buka lagi.'); } finally { t.disabled = false; }
     return undefined;
@@ -330,7 +381,7 @@
     l.addEventListener('click', (e) => { const t = e.target.closest('[data-ke]'); if (!t) return; l.remove(); loncat(+t.dataset.ke, +t.dataset.c); });
   }
   function loncat(no, c) { if (SET.mode === 'gulir') gulirKe(no, c); else { clearTimeout(B.jam); $('.lembar', el).hidden = true; B.sibuk = false; tampil(halamanDari(no, c)); } }
-  function roti(t, tombol, f) { const l = $('.roti', el); if (l) l.remove(); const r = document.createElement('div'); r.className = 'roti'; r.setAttribute('role', 'status'); r.textContent = t; if (tombol) { const b = document.createElement('button'); b.textContent = tombol; b.onclick = () => { r.remove(); f(); }; r.append(b); } el.append(r); setTimeout(() => r.remove(), tombol ? 5000 : 2200); }
+  function roti(t, tombol, f, lama) { const l = $('.roti', el); if (l) l.remove(); const r = document.createElement('div'); r.className = 'roti'; r.setAttribute('role', 'status'); r.textContent = t; if (tombol) { const b = document.createElement('button'); b.textContent = tombol; b.onclick = () => { r.remove(); f(); }; r.append(b); } el.append(r); setTimeout(() => r.remove(), lama || (tombol ? 5000 : 2200)); }
 
   // --- mode gulir
   function susunGulir() { const a = $('.gulir .alir', el); a.style.cssText = ''; a.innerHTML = BEBAS.map((b) => `<article data-b="${b.no}">${isiBab(b)}</article>`).join(''); let t = $('.gulir > .tutup', el); if (!t) { t = document.createElement('div'); t.className = 'tutup'; $('.gulir', el).append(t); } t.innerHTML = halamanAkhir(); }
@@ -366,19 +417,22 @@
   async function bagi() { const u = location.origin + location.pathname, t = `${N.judul}. ${N.hook || ''}`.trim(); hitung('bagikan'); try { if (navigator.share) await navigator.share({ title: N.judul, text: t, url: u }); else { await navigator.clipboard.writeText(u); (B.buka ? roti : alert)('Tautan novel tersalin.'); } } catch (e) { /* batal */ } }
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-buka]'); if (b) return buka(b.dataset.buka ? +b.dataset.buka : 0);
-    if (e.target.closest('[data-kunci]')) { const kd = e.target.closest('[data-kunci]').dataset.kunci; panelKunci(); if (kd && gerbang) $('#kodeKunci', gerbang).focus(); return undefined; }
+    if (e.target.closest('[data-kunci]')) { const kd = e.target.closest('[data-kunci]').dataset.kunci; panelKunci(); if (kd && gerbang && $('#kodeKunci', gerbang)) $('#kodeKunci', gerbang).focus(); return undefined; }
+    if (e.target.closest('[data-ke-traktir]')) return keTraktir();
+    if (e.target.closest('[data-ke-dm]')) return keDM();
+    if (e.target.closest('[data-sudah-kembali]')) return bukaSetelahTraktir();
     if (e.target.closest('[data-bagi]')) return bagi();
     const j = e.target.closest('[data-beli]'); if (j) hitung('klik_beli', { tempat: j.dataset.beli, dari: B.buka ? 'akhir_bab_gratis' : 'halaman_novel' }); return undefined;
   });
 
   // dimuat dari sini, bukan dari index.html, supaya ekspor ulang dari Novela Studio tidak menghilangkannya
   const ka = document.createElement('script'); ka.src = '../../aset/keatas.js?v=2'; document.head.append(ka);
-  const muatTraktir = new Promise((ok) => { const s = document.createElement('script'); s.src = '../../aset/traktir.js?v=2'; s.onload = s.onerror = ok; document.head.append(s); setTimeout(ok, 3000); });
+  const muatTraktir = new Promise((ok) => { const s = document.createElement('script'); s.src = '../../aset/traktir.js?v=3'; s.onload = s.onerror = ok; document.head.append(s); setTimeout(ok, 3000); });
   fetch('buku.json', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return Promise.all([r.json(), muatTraktir]); }).then(async ([d]) => {
     if (d.status === 'segera') { try { BEBASAN = (await (await fetch('../daftar.json', { cache: 'no-cache' })).json()).novel.find((n) => n.status === 'gratis' && n.slug !== SLUG) || null; } catch (e) { /* tautan ke rak saja */ } }
     N = d; BAB = d.bab || []; susunBebas(); await bukaDariPerangkat();
     POS = Object.assign({ pita: [] }, ambil('byLia:novel:' + SLUG, {})); if (POS.b && !BEBAS.some((b) => b.no === POS.b)) { POS.b = 0; POS.waktu = 0; }
     SET = Object.assign({ ukuran: 18, tema: 'kertas', suara: true, mode: 'balik' }, ambil('byLia:baca', {}));
-    gambarHalaman(); if (location.hash === '#baca') buka(); else if (location.hash === '#buka') { if (bisaKunci()) panelKunci(true); else history.replaceState(null, '', location.pathname); }
+    gambarHalaman(); if (await bukaSetelahTraktir()) return; if (location.hash === '#baca') buka(); else if (location.hash === '#buka') { if (bisaKunci()) panelKunci(true); else history.replaceState(null, '', location.pathname); }
   }).catch(() => { /* halaman tetap menampilkan sinopsis bawaan */ });
 })();

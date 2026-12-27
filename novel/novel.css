@@ -106,6 +106,13 @@ h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:500;line-heigh
 .kartu-kunci .tk-tombol:active{transform:translateY(4px);box-shadow:0 1px 0 #C4641F}
 .kartu-kunci .kk-kecil{grid-column:1/-1;text-align:center;font-size:15px;color:#6B5545;margin-top:10px}
 .kartu-kunci .polos{color:#3A2A22}
+.kembali{grid-column:1/-1;width:100%;margin-top:10px;text-align:center}
+.kembali[hidden],.kabar-dm[hidden]{display:none}
+.kembali .tbl{width:100%}
+.kembali p{margin:6px 0 0;font-size:15px}.kembali p:empty{display:none}
+.kartu-kunci .kembali .tbl{background:#3A2A22;color:#FFF3DC}
+.kabar-dm{grid-column:1/-1;margin:10px 0 0;padding:10px 14px;border-radius:12px;background:#FBE3BC;color:#3A1F14;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.kartu-kunci .kabar-dm{margin-top:10px;font-size:15px}
 @media(max-width:480px){.kartu-kunci.traktir{--tk-u:1.12px;padding:16px;gap:4px 12px}.kartu-kunci p{font-size:15.5px}}
 .duluan{display:inline-block;margin-top:9px;padding:5px 13px;border-radius:999px;background:#F79A3E;color:#3A1F14;font-size:15px;line-height:1.3}
 .buku-rak .duluan{margin-top:10px}
@@ -178,7 +185,8 @@ body.kunci-gulir{overflow:hidden}
 .hal-tengah .tbl{background:var(--tinta);color:var(--kertas);width:min(100%,320px)}
 .hal-tengah .polos{color:var(--tinta)}
 .hal-tengah .traktir{margin:6px 0 2px;--tk-teks:var(--tinta);--tk-garis:var(--lembut);--tk-u:.94px}
-.hal-tengah .tk-tombol[data-kunci]{--tk-latar:#F79A3E;--tk-teks:#3A1F14;--tk-garis:#F79A3E}
+.hal-tengah .kembali{margin:0}.hal-tengah .kabar-dm{max-width:26em}
+.hal-tengah :is(.tk-tombol[data-kunci],.tk-tombol[data-ke-traktir],.tk-tombol[data-ke-dm]){--tk-latar:#F79A3E;--tk-teks:#3A1F14;--tk-garis:#F79A3E}
 .bab-ini{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;max-width:260px}
 .bab-ini i{width:15px;height:6px;border-radius:9px;background:var(--tepi)}.bab-ini i.sudah{background:#C4472F}
 .bawah{flex:none;padding:6px 14px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;font-size:14px}

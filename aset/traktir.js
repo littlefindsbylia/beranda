@@ -1,7 +1,7 @@
 /* TOMBOL TRAKTIR PAK RT
    Berkas yang sama dipakai di laman littlefindsbylia dan tiga game (Bertahan Sampai Gajian, Mampir Dulu!, Sandal Emak).
    Pak RT digambar dengan kode: berkedip, mengibas ekor, melirik mangkuk kosongnya, dan kaget kalau diketuk.
-   Traktir.html({ teks, ket, klik, id }) mengembalikan HTML. Warna diatur pemakainya lewat --tk-latar, --tk-teks, --tk-garis, --tk-u. */
+   Traktir.html({ teks, ket, klik, id, data }) mengembalikan HTML. Warna diatur pemakainya lewat --tk-latar, --tk-teks, --tk-garis, --tk-u. */
 (function () {
   'use strict';
   const TAUTAN = 'https://trakteer.id/littlefindsbylia';
@@ -68,9 +68,9 @@ ${mata(54, 'a')}${mata(86, 'b')}<path d="M47 33.5l12 1.5M93 32l-12 3" stroke="${
   }
   const aman = (t) => String(t == null ? '' : t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const atribut = (n, v) => (v ? ` ${n}="${aman(v)}"` : '');
-  // kunci: tombol pembuka panel kunci novel; dalam: tautan di dalam laman (tab yang sama)
-  const tombol = (o) => (o.kunci ? `<button type="button" class="tk-tombol" data-kunci><span>${aman(o.teks)}</span></button>` : `<a class="tk-tombol"${atribut('id', o.id)}${atribut('data-klik', o.klik)} href="${aman(o.tautan || TAUTAN)}"${o.dalam ? '' : ' target="_blank" rel="noopener"'}><span>${aman(o.teks || 'Traktir Pak RT')}</span></a>`);
-  const gambar = () => `<button type="button" class="tk-kucing" aria-label="Pak RT menunggu di depan mangkuk kosong">${kucing()}</button>`;
+  // kunci: tombol pembuka panel kunci novel; dalam: tautan di dalam laman (tab yang sama); data: penanda tambahan untuk pembaca novel
+  const tombol = (o) => (o.kunci ? `<button type="button" class="tk-tombol" data-kunci><span>${aman(o.teks)}</span></button>` : `<a class="tk-tombol"${atribut('id', o.id)}${atribut('data-klik', o.klik)}${/^data-[a-z-]+$/.test(o.data || '') ? ' ' + o.data : ''} href="${aman(o.tautan || TAUTAN)}"${o.dalam ? '' : ' target="_blank" rel="noopener"'}><span>${aman(o.teks || 'Traktir Pak RT')}</span></a>`);
+  const gambar = () => `<button type="button" class="tk-kucing" aria-label="Pak RT menunggu makanan kucing">${kucing()}</button>`;
   function html(o) {
     o = o || {};
     return `<div class="traktir">${gambar()}<div class="tk-sisi">${o.ket ? `<span class="tk-ket">${aman(o.ket)}</span>` : ''}${tombol(o)}</div></div>`;

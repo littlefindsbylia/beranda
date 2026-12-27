@@ -3,7 +3,7 @@
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const baca = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
   const jalur = (n) => encodeURIComponent(n.slug) + '/';
-  const ajak = { tamat: (n) => (n.ada_teks ? `Baca ${n.bab_gratis} bab gratis` : 'Buka bukunya'), ongoing: (n) => (n.ada_teks ? `Baca ${n.bab_gratis} bab gratis` : 'Lihat bab yang sudah terbit'), gratis: () => 'Baca sampai tamat, gratis' };
+  const ajak = { tamat: (n) => (n.buka === 'traktir' ? 'Baca semua, traktir seikhlasnya' : n.ada_teks ? `Baca ${n.bab_gratis} bab gratis` : 'Buka bukunya'), ongoing: (n) => (n.ada_teks ? `Baca ${n.bab_gratis} bab gratis${n.buka === 'traktir' ? ', lalu traktir seikhlasnya' : ''}` : 'Lihat bab yang sudah terbit'), gratis: () => 'Baca sampai tamat, gratis' };
   const PAPAN = [['gratis', 'Gratis sampai tamat'], ['tamat', 'Sudah tamat'], ['ongoing', 'Sedang berjalan']];
   // Estimasi berupa teks bebas ("Februari 2027", "awal Maret 2027", "15 April 2027"). Hasilnya angka untuk mengurutkan; tanpa tahun atau bulan yang dikenali = paling belakang.
   const BULAN = ['jan', 'feb', 'mar', 'apr', 'me[iy]', 'jun', 'jul', 'agu|aug', 'sep', 'o[kc]t', 'nov', 'de[sc]'].map((x) => new RegExp('\\b(?:' + x + ')', 'i'));
