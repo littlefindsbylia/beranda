@@ -50,7 +50,8 @@
    "estimasi": "Februari 2027",
    "jadwal": "",
    "tautan": {},
-   "penerbit": null
+   "penerbit": null,
+   "buka": 6
   },
   {
    "slug": "menghitung-pulang-di-kotabaru",
@@ -95,5 +96,5 @@
    "unggulan": true
   }
  ],
- "diperbarui": "2026-12-26"
+ "diperbarui": "2026-12-27"
 }
