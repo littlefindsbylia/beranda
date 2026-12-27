@@ -67,9 +67,13 @@ ${mata(54, 'a')}${mata(86, 'b')}<path d="M47 33.5l12 1.5M93 32l-12 3" stroke="${
 <path d="${MANGKUK}" fill="#E0483E" stroke="${G}" stroke-width="3"/><path d="M121 99q6-5 11 0l4-3v6l-4-3q-5 5-11 0z" fill="#FFF3DC"/></g></svg>`;
   }
   const aman = (t) => String(t == null ? '' : t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const atribut = (n, v) => (v ? ` ${n}="${aman(v)}"` : '');
+  // kunci: tombol pembuka panel kunci novel; dalam: tautan di dalam laman (tab yang sama)
+  const tombol = (o) => (o.kunci ? `<button type="button" class="tk-tombol" data-kunci><span>${aman(o.teks)}</span></button>` : `<a class="tk-tombol"${atribut('id', o.id)}${atribut('data-klik', o.klik)} href="${aman(o.tautan || TAUTAN)}"${o.dalam ? '' : ' target="_blank" rel="noopener"'}><span>${aman(o.teks || 'Traktir Pak RT')}</span></a>`);
+  const gambar = () => `<button type="button" class="tk-kucing" aria-label="Pak RT menunggu di depan mangkuk kosong">${kucing()}</button>`;
   function html(o) {
-    o = o || {}; const atr = (n, v) => (v ? ` ${n}="${aman(v)}"` : '');
-    return `<div class="traktir"><button type="button" class="tk-kucing" aria-label="Pak RT menunggu di depan mangkuk kosong">${kucing()}</button><div class="tk-sisi">${o.ket ? `<span class="tk-ket">${aman(o.ket)}</span>` : ''}<a class="tk-tombol"${atr('id', o.id)}${atr('data-klik', o.klik)} href="${aman(o.tautan || TAUTAN)}" target="_blank" rel="noopener"><span>${aman(o.teks || 'Traktir Pak RT')}</span></a></div></div>`;
+    o = o || {};
+    return `<div class="traktir">${gambar()}<div class="tk-sisi">${o.ket ? `<span class="tk-ket">${aman(o.ket)}</span>` : ''}${tombol(o)}</div></div>`;
   }
   // diketuk: kaget dan meloncat. Tombolnya ditekan: mangkuknya terisi sebentar.
   document.addEventListener('click', (e) => {
@@ -78,5 +82,5 @@ ${mata(54, 'a')}${mata(86, 'b')}<path d="M47 33.5l12 1.5M93 32l-12 3" stroke="${
     w.classList.remove('tk-kaget', 'tk-kenyang'); void w.offsetWidth; w.classList.add(k);
     clearTimeout(w._tk); w._tk = setTimeout(() => w.classList.remove(k), k === 'tk-kaget' ? 900 : 6000);
   });
-  window.Traktir = { html, tautan: TAUTAN };
+  window.Traktir = { html, gambar, tombol, tautan: TAUTAN };
 })();

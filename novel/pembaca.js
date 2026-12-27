@@ -21,14 +21,21 @@
   // ------------------------------------------------------------ tombol beli sesuai status
   const tb = (kelas, href, teks, asal) => (url(href) ? `<a class="${kelas}" href="${url(href)}" target="_blank" rel="noopener" data-beli="${asal}">${teks}</a>` : '');
   const bisaKunci = () => !!(N.kunci && !TERBUKA);
-  const teksKunci = () => (N.status === 'segera' ? 'Baca duluan' : 'Buka kunci di sini') + `, ${N.kunci.mangkuk} mangkuk`;
-  function tombolBeli(kedua) {
+  const rupiah = () => 'Rp' + String(N.kunci.harga).replace(/\B(?=(\d{3})+$)/g, '.');
+  const teksKunci = () => `${N.status === 'segera' ? 'Baca sekarang' : 'Buka kunci'}, ${rupiah()}`;
+  // Kartu ajakan di halaman novel: Pak RT yang bergerak menjaga kuncinya, mangkuknya terisi saat tombolnya ditekan
+  function kartuKunci() {
+    if (!bisaKunci()) return ''; const sg = N.status === 'segera'; const isi = isiKunci().replace(/^./, (c) => c.toUpperCase());
+    const tombol = window.Traktir && Traktir.tombol ? Traktir.tombol({ kunci: true, teks: teksKunci() }) : `<button class="tbl" data-kunci>${teksKunci()}</button>`;
+    return `<section class="traktir kartu-kunci">${window.Traktir && Traktir.gambar ? Traktir.gambar() : ''}<div class="kk-teks"><h2>${sg ? 'Baca duluan sebelum rilis' : 'Kuncinya dijaga Pak RT'}</h2><p>${isi} ${sg ? `sudah bisa kamu baca sekarang${N.estimasi ? `, tanpa menunggu ${esc(N.estimasi)}` : ''}.` : 'langsung terbuka di sini.'}${susulan()}</p></div>${tombol}<p class="kk-kecil">Bayarnya ${N.kunci.mangkuk} makanan kucing di Trakteer, sekali saja. <button class="polos kecil-tbl" data-kunci="kode">Sudah punya kode</button></p></section>`;
+  }
+  function tombolBeli(kedua, tanpaKunci) {
     const t = N.tautan || {}; const kk = t.karyakarsa, ly = t.lynk; const g = kedua || 'tbl garis';
     if (TERBUKA) { // sudah membayar: jangan ditawari lagi
       return N.status === 'segera' ? `<a class="${g}" href="${esc(IG)}" target="_blank" rel="noopener" data-klik="ikuti_ig">Kabari saya saat rilis</a>` : '';
     }
     if (bisaKunci()) {
-      const utama = `<button class="tbl" data-kunci>${teksKunci()}</button>`;
+      const utama = tanpaKunci ? '' : window.Traktir && Traktir.tombol ? Traktir.html({ kunci: true, ket: 'Kuncinya dijaga Pak RT', teks: teksKunci() }) : `<button class="tbl" data-kunci>${teksKunci()}</button>`;
       if (N.status === 'segera') return utama + `<a class="${g}" href="${esc(IG)}" target="_blank" rel="noopener" data-klik="ikuti_ig">Kabari saya saat rilis</a>`;
       return utama + (N.status === 'tamat' ? tb(g, ly, 'Beli lengkap di lynk', 'lynk') : '') + tb(g, kk, 'Per bab di KaryaKarsa', 'karyakarsa');
     }
@@ -55,8 +62,8 @@
     $('#app').innerHTML = `<div class="novel">
       <div class="sisi">${ada ? `<button class="buku-besar bisa" data-buka aria-label="Buka buku ${esc(N.judul)}">` : '<div class="buku-besar">'}<span class="isi-buku"></span><img src="sampul.jpg" alt="Sampul ${esc(N.judul)}">${ada ? '</button><small>Ketuk sampulnya untuk membuka</small>' : '</div>'}</div>
       <div class="rinci"><p class="status">${st}</p><h1>${esc(N.judul)}</h1><p class="oleh">Novel ${esc(N.penulis || 'byLia')}${N.genre ? `, ${esc(N.genre)}` : ''}</p>
-        ${N.hook ? `<p class="hook">${esc(N.hook)}</p>` : ''}<div class="sinopsis">${paragraf(N.sinopsis)}</div>
-        <div class="aksi">${ada ? `<button class="tbl${N.status === 'gratis' || TERBUKA ? '' : ' garis'}" data-buka>${bacaT}</button>` : ''}${ada || N.status === 'segera' ? '' : nGratis ? tb(N.status === 'ongoing' ? 'tbl' : 'tbl garis', t.karyakarsa, `Baca ${nGratis} bab gratis di KaryaKarsa`, 'karyakarsa_gratis') : ''}${ada || N.status !== 'ongoing' || N.kunci ? tombolBeli('polos') : ''}</div>${N.kunci ? `<p class="kecil">${TERBUKA ? `Sudah terbuka di perangkat ini.${susulan()}` : `Yang terbuka: ${isiKunci()}, dibaca di halaman ini. <button class="polos kecil-tbl" data-kunci="kode">Sudah punya kode</button>`}</p>` : ''}${TERBUKA ? '' : sambilMenunggu()}
+        ${N.hook ? `<p class="hook">${esc(N.hook)}</p>` : ''}${kartuKunci()}<div class="sinopsis">${paragraf(N.sinopsis)}</div>
+        <div class="aksi">${ada ? `<button class="tbl${N.status === 'gratis' || TERBUKA ? '' : ' garis'}" data-buka>${bacaT}</button>` : ''}${ada || N.status === 'segera' ? '' : nGratis ? tb(N.status === 'ongoing' ? 'tbl' : 'tbl garis', t.karyakarsa, `Baca ${nGratis} bab gratis di KaryaKarsa`, 'karyakarsa_gratis') : ''}${ada || N.status !== 'ongoing' || N.kunci ? tombolBeli('polos', true) : ''}</div>${TERBUKA ? `<p class="kecil">Sudah terbuka di perangkat ini.${susulan()}</p>` : ''}${TERBUKA ? '' : sambilMenunggu()}
         ${N.status === 'ongoing' && N.jadwal ? `<p class="kecil">${esc(N.jadwal)}</p>` : ''}
         ${N.penerbit && N.penerbit.nama ? `<p class="kecil">Diterbitkan oleh ${url(N.penerbit.tautan) ? `<a href="${url(N.penerbit.tautan)}" target="_blank" rel="noopener">${esc(N.penerbit.nama)}</a>` : esc(N.penerbit.nama)}</p>` : ''}
         <button class="polos" data-bagi>Kirim ke teman</button></div></div>
@@ -102,13 +109,13 @@
   }
   let gerbang = null, asalFokus = null;
   function panelKunci(dariTautan) {
-    if (!bisaKunci() || gerbang) return; const k = N.kunci; const rp = 'Rp' + String(k.harga).replace(/\B(?=(\d{3})+$)/g, '.'); asalFokus = document.activeElement;
+    if (!bisaKunci() || gerbang) return; const k = N.kunci; asalFokus = document.activeElement;
     gerbang = document.createElement('div'); gerbang.className = 'gerbang'; gerbang.setAttribute('role', 'dialog'); gerbang.setAttribute('aria-modal', 'true'); gerbang.setAttribute('aria-label', 'Buka kunci ' + N.judul);
     const kode = `<form><label for="kodeKunci">Kode dari Trakteer</label><div class="isian"><input id="kodeKunci" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" maxlength="40"><button class="tbl" type="submit">Buka</button></div><p class="pesan" role="status"></p></form>`;
     gerbang.innerHTML = `<div><button class="x" data-tutup-kunci aria-label="Tutup">${IK.tutup}</button><img src="../../aset/mangkuk.webp" alt=""><h2>${N.status === 'segera' ? 'Baca duluan' : 'Buka kunci'}: ${esc(N.judul)}</h2>
       <p>${isiKunci().replace(/^./, (c) => c.toUpperCase())}${N.status === 'segera' ? `, sebelum rilis${N.estimasi ? ' ' + esc(N.estimasi) : ''}` : ''}. Dibaca di sini, sekali bayar.${susulan()}</p>
-      <p class="harga"><b>${k.mangkuk} mangkuk Pak RT</b> ${rp}</p>
-      <a class="tbl" href="${url(k.tautan)}" target="_blank" rel="noopener" data-ke-trakteer>Traktir di Trakteer</a><p class="kecil">Belum termasuk biaya layanan Trakteer. Kodenya muncul di sana setelah pembayaran. Kembali ke sini dan ketik kodenya.</p>${kode}</div>`;
+      <p class="harga"><b>${rupiah()}</b> ${k.mangkuk} makanan kucing</p>
+      <a class="tbl" href="${url(k.tautan)}" target="_blank" rel="noopener" data-ke-trakteer>Kasih makan Pak RT di Trakteer</a><p class="kecil">Belum termasuk biaya layanan Trakteer. Kodenya muncul di sana setelah pembayaran. Kembali ke sini dan ketik kodenya.</p>${kode}</div>`;
     document.body.append(gerbang); document.body.classList.add('kunci-gulir'); hitung('buka_panel_kunci', { dari: B.buka ? 'akhir_bab_gratis' : dariTautan ? 'tautan_trakteer' : 'halaman_novel' });
     if (dariTautan) $('#kodeKunci', gerbang).focus(); else $('.x', gerbang).focus({ preventScroll: true });
     gerbang.addEventListener('click', (e) => { if (e.target === gerbang || e.target.closest('[data-tutup-kunci]')) tutupKunci(); if (e.target.closest('[data-ke-trakteer]')) hitung('klik_trakteer_kunci'); });
@@ -366,7 +373,7 @@
 
   // dimuat dari sini, bukan dari index.html, supaya ekspor ulang dari Novela Studio tidak menghilangkannya
   const ka = document.createElement('script'); ka.src = '../../aset/keatas.js?v=2'; document.head.append(ka);
-  const muatTraktir = new Promise((ok) => { const s = document.createElement('script'); s.src = '../../aset/traktir.js'; s.onload = s.onerror = ok; document.head.append(s); setTimeout(ok, 3000); });
+  const muatTraktir = new Promise((ok) => { const s = document.createElement('script'); s.src = '../../aset/traktir.js?v=2'; s.onload = s.onerror = ok; document.head.append(s); setTimeout(ok, 3000); });
   fetch('buku.json', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return Promise.all([r.json(), muatTraktir]); }).then(async ([d]) => {
     if (d.status === 'segera') { try { BEBASAN = (await (await fetch('../daftar.json', { cache: 'no-cache' })).json()).novel.find((n) => n.status === 'gratis' && n.slug !== SLUG) || null; } catch (e) { /* tautan ke rak saja */ } }
     N = d; BAB = d.bab || []; susunBebas(); await bukaDariPerangkat();
