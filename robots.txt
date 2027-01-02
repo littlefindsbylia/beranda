@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://littlefindsbylia.my.id/sitemap.xml
+Sitemap: https://littlefindsbylia.my.id/sitemap-laman.xml
