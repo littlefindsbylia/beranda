@@ -8,6 +8,9 @@ window.LAMAN = {
   // Bagian kuning "Punya toko online?". Ganti tautan setelah produk kit reseller ada di lynk.
   reseller: { tampil: true, tautan: 'https://lynk.id/kap29' },
 
+  // Tombol paket berbayar di halaman /kalender-puasa-anak/. Kalau harga di lynk berubah, ubah juga di sini.
+  ramadan: { harga: 'Rp15.000', tautan: 'https://lynk.id/kap29/evkv2lvyeok6' },
+
   // Kotak hadiah untuk toko. Halamannya sudah jalan di /kotak/. Ubah ke true untuk memunculkan tombolnya di laman depan.
   kotak: { tampil: false },
 
