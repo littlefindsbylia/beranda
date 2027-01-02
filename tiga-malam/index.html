@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Tiga Malam Sebelum Ramadan: cerita 3D gratis dengan nama anakmu | littlefindsbylia</title>
+<meta name="description" content="Ketik nama panggilan anak, lalu ia jadi tokoh utamanya. Cerita 3D tiga malam tentang lentera, salat, mengaji, dan membantu orang. Gratis, langsung di HP.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://littlefindsbylia.my.id/tiga-malam/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="littlefindsbylia">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="Tiga Malam Sebelum Ramadan">
+<meta property="og:description" content="Ketik nama anak, dan ia jadi tokoh utamanya. Cerita 3D gratis, sekitar 6 menit, langsung di HP.">
+<meta property="og:url" content="https://littlefindsbylia.my.id/tiga-malam/">
+<meta property="og:image" content="https://littlefindsbylia.my.id/tiga-malam/bagikan.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kampung di bukit pada malam hari dengan lentera menyala, Pipit, dua temannya, dan kucing Mochi">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a1038">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="../aset/ikon-192.png">
+<link rel="apple-touch-icon" href="../aset/ikon-180.png">
+<link rel="preload" href="../aset/huruf/baloo-2-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../aset/huruf/nunito-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="cerita.css?v=1">
+</head>
+<body>
+<main id="app">
+  <div id="panggung"></div>
+  <div id="sasaran"></div>
+  <div id="tirai" class="tutup"></div>
+  <div id="atas"><span id="cip" hidden></span><button id="suara" type="button" aria-pressed="true" aria-label="Suara menyala, ketuk untuk mematikan"></button></div>
+  <div id="judul" hidden></div>
+  <button id="angka" type="button" hidden></button>
+  <section id="awal">
+    <h1>Tiga Malam Sebelum Ramadan</h1>
+    <form id="isian" autocomplete="off">
+      <label for="nama">Siapa nama panggilan anaknya?</label>
+      <input id="nama" type="text" inputmode="text" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Misalnya Raka" aria-describedby="ketNama">
+      <fieldset><legend class="sr">Tokohnya</legend>
+        <label class="tk"><input type="radio" name="tk" value="l" checked><span>Anak laki-laki</span></label><label class="tk"><input type="radio" name="tk" value="p"><span>Anak perempuan</span></label>
+      </fieldset>
+      <button class="emas" id="mulai" type="submit" disabled>Mulai ceritanya</button>
+      <p id="ketNama">Gratis, sekitar 6 menit. Nama hanya tersimpan di perangkat ini, tidak dikirim ke mana pun.</p>
+    </form>
+    <div id="lanjutan" hidden><button class="emas" id="teruskan" type="button"></button><button class="polos" id="baru" type="button">Mulai dari awal</button></div>
+  </section>
+  <div id="kartu" role="status" aria-live="polite" hidden></div>
+  <div id="surat" hidden><div><p></p><button class="emas" type="button">Simpan suratnya</button></div></div>
+  <section id="buku" hidden></section>
+  <section id="sampai" hidden><h2></h2><button class="emas" type="button"></button></section>
+  <section id="akhir" hidden></section>
+  <section id="gagal" hidden><div><h2>Gambar 3D belum bisa dibuka di sini</h2><p>Tutup beberapa tab atau aplikasi lain, lalu coba lagi. Bisa juga dibuka di Chrome atau di HP lain.</p><button class="emas" id="ulangi" type="button">Coba lagi</button><button class="polos" id="bacaSaja" type="button">Baca ceritanya tanpa gambar bergerak</button></div></section>
+  <noscript><div class="noskrip">Cerita ini membutuhkan JavaScript. Nyalakan JavaScript di peramban, lalu muat ulang halaman ini.</div></noscript>
+</main>
+<script src="../pengaturan.js"></script>
+<script src="../aset/hitung.js" defer></script>
+<script src="atur.js?v=1"></script>
+<script src="cerita.js?v=1" defer></script>
+</body>
+</html>
